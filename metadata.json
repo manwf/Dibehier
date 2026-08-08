@@ -1,0 +1,6 @@
+{
+  "name": "PharmaPro - Pharmacy Management",
+  "description": "A mobile-ready, feature-rich Pharmacy Management System with inventory tracking, POS sales, expiry monitoring, CSV import/export, stock audit, disaster recovery backup, and report sharing.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
