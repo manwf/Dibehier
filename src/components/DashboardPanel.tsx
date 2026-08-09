@@ -37,10 +37,10 @@ export const DashboardPanel: React.FC<DashboardPanelProps> = ({
       <div className="bg-gradient-to-r from-indigo-950/60 via-zinc-900 to-zinc-900 p-5 rounded-2xl border border-indigo-500/20 shadow-xl">
         <div className="flex flex-col md:flex-row justify-between md:items-center gap-4">
           <div>
-            <h2 className="text-xl font-bold text-white flex items-center gap-2">
+            <h2 className="text-xl font-bold text-zinc-900 dark:text-white flex items-center gap-2">
               <span>🏪 {settings.storeName || 'PharmaPro'} Overview</span>
             </h2>
-            <p className="text-xs text-zinc-400 mt-1">
+            <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1">
               Today's Revenue: <strong className="text-emerald-400">{formatCurrency(todayRevenue, currency)}</strong> ({todaySales.length} orders)
             </p>
           </div>
@@ -70,7 +70,7 @@ export const DashboardPanel: React.FC<DashboardPanelProps> = ({
       {/* ALERT WIDGETS GRID */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {/* LOW STOCK ALERT */}
-        <div className="bg-[#0f0f13] p-5 rounded-2xl border border-rose-500/20 shadow-lg">
+        <div className="bg-white dark:bg-[#0f0f13] p-5 rounded-2xl border border-rose-500/20 shadow-lg">
           <div className="flex items-center justify-between mb-3">
             <h3 className="text-sm font-bold text-rose-300 flex items-center gap-2">
               <AlertTriangle className="w-4 h-4 text-rose-400" />
@@ -90,8 +90,8 @@ export const DashboardPanel: React.FC<DashboardPanelProps> = ({
               {lowStock.slice(0, 5).map(item => (
                 <div key={item.id} className="flex justify-between items-center p-2 rounded-lg bg-rose-500/10 border border-rose-500/20 text-xs">
                   <div>
-                    <strong className="text-zinc-200 block">{item.name}</strong>
-                    <span className="text-[11px] text-zinc-400">{item.manufacturer} {item.batch ? `• Batch: ${item.batch}` : ''}</span>
+                    <strong className="text-zinc-800 dark:text-zinc-200 block">{item.name}</strong>
+                    <span className="text-[11px] text-zinc-500 dark:text-zinc-400">{item.manufacturer} {item.batch ? `• Batch: ${item.batch}` : ''}</span>
                   </div>
                   <span className="px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 font-bold">
                     {item.qty} {item.uom || 'pcs'} left
@@ -103,7 +103,7 @@ export const DashboardPanel: React.FC<DashboardPanelProps> = ({
         </div>
 
         {/* EXPIRING / EXPIRED ALERT */}
-        <div className="bg-[#0f0f13] p-5 rounded-2xl border border-amber-500/20 shadow-lg">
+        <div className="bg-white dark:bg-[#0f0f13] p-5 rounded-2xl border border-amber-500/20 shadow-lg">
           <div className="flex items-center justify-between mb-3">
             <h3 className="text-sm font-bold text-amber-300 flex items-center gap-2">
               <ShieldAlert className="w-4 h-4 text-amber-400" />
@@ -124,7 +124,7 @@ export const DashboardPanel: React.FC<DashboardPanelProps> = ({
                 <div key={item.id} className="flex justify-between items-center p-2 rounded-lg bg-rose-500/10 border border-rose-500/20 text-xs">
                   <div>
                     <strong className="text-rose-300 block">🔴 EXPIRED: {item.name}</strong>
-                    <span className="text-[11px] text-zinc-400">Qty: {item.qty} • Expiry: {item.expiry}</span>
+                    <span className="text-[11px] text-zinc-500 dark:text-zinc-400">Qty: {item.qty} • Expiry: {item.expiry}</span>
                   </div>
                   <button
                     onClick={() => onSwitchTab('scrap')}
@@ -140,7 +140,7 @@ export const DashboardPanel: React.FC<DashboardPanelProps> = ({
                   <div key={item.id} className="flex justify-between items-center p-2 rounded-lg bg-amber-500/10 border border-amber-500/20 text-xs">
                     <div>
                       <strong className="text-amber-200 block">🟠 {item.name}</strong>
-                      <span className="text-[11px] text-zinc-400">Batch: {item.batch || 'Std'} • Expiry: {item.expiry}</span>
+                      <span className="text-[11px] text-zinc-500 dark:text-zinc-400">Batch: {item.batch || 'Std'} • Expiry: {item.expiry}</span>
                     </div>
                     <span className="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-semibold text-[11px]">
                       {days} days left
@@ -154,9 +154,9 @@ export const DashboardPanel: React.FC<DashboardPanelProps> = ({
       </div>
 
       {/* RECENT ACTIVITY LOG PREVIEW */}
-      <div className="bg-[#0f0f13] p-5 rounded-2xl border border-white/10 shadow-lg">
+      <div className="bg-white dark:bg-[#0f0f13] p-5 rounded-2xl border border-zinc-200 dark:border-white/10 shadow-lg">
         <div className="flex items-center justify-between mb-4">
-          <h3 className="text-sm font-bold text-white flex items-center gap-2">
+          <h3 className="text-sm font-bold text-zinc-900 dark:text-white flex items-center gap-2">
             <Activity className="w-4 h-4 text-indigo-400" />
             <span>Recent System Activity</span>
           </h3>
@@ -174,8 +174,8 @@ export const DashboardPanel: React.FC<DashboardPanelProps> = ({
             {activityLogs.slice(0, 5).map((log, idx) => (
               <div key={idx} className="py-2.5 flex items-center justify-between gap-3 text-xs">
                 <div>
-                  <span className="font-semibold text-zinc-200">{log.action}</span>
-                  <p className="text-zinc-400 text-[11px]">{log.details}</p>
+                  <span className="font-semibold text-zinc-800 dark:text-zinc-200">{log.action}</span>
+                  <p className="text-zinc-500 dark:text-zinc-400 text-[11px]">{log.details}</p>
                 </div>
                 <div className="text-right shrink-0">
                   <span className="text-indigo-400 font-medium block">{log.user}</span>

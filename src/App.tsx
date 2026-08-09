@@ -705,7 +705,7 @@ export default function App() {
   const isLight = appData.settings?.theme === 'light';
 
   return (
-    <div className={`min-h-screen transition-colors duration-200 p-3 sm:p-5 ${isLight ? 'bg-zinc-100 text-zinc-900' : 'bg-[#0a0a0b] text-zinc-200 dark'}`}>
+    <div className={`min-h-screen transition-colors duration-200 p-3 sm:p-5 ${isLight ? 'bg-zinc-100 text-zinc-900 theme-light' : 'bg-[#0a0a0b] text-zinc-200 dark'}`}>
       <div className="max-w-7xl mx-auto space-y-4">
         {/* HEADER */}
         <Header

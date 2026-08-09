@@ -61,22 +61,22 @@ export const ReceiptModal: React.FC<ReceiptModalProps> = ({ sale, settings, onCl
 
   return (
     <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="bg-[#0f0f13] border border-white/10 rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl space-y-4 p-5">
-        <div className="flex justify-between items-center pb-3 border-b border-white/10">
-          <h3 className="text-base font-bold text-white flex items-center gap-2">
+      <div className="bg-white dark:bg-[#0f0f13] border border-zinc-200 dark:border-white/10 rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl space-y-4 p-5">
+        <div className="flex justify-between items-center pb-3 border-b border-zinc-200 dark:border-white/10">
+          <h3 className="text-base font-bold text-zinc-900 dark:text-white flex items-center gap-2">
             <FileText className="w-5 h-5 text-indigo-400" />
             <span>Sales Receipt #{sale.id}</span>
           </h3>
           <button
             onClick={onClose}
-            className="p-1 text-zinc-400 hover:text-white rounded cursor-pointer"
+            className="p-1 text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-900 dark:text-white rounded cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* RECEIPT PREVIEW CARD */}
-        <div className="bg-black/60 p-4 rounded-xl border border-white/10 text-zinc-200 font-mono text-xs max-h-80 overflow-y-auto whitespace-pre-wrap leading-relaxed select-all">
+        <div className="bg-black/60 p-4 rounded-xl border border-zinc-200 dark:border-white/10 text-zinc-800 dark:text-zinc-200 font-mono text-xs max-h-80 overflow-y-auto whitespace-pre-wrap leading-relaxed select-all">
           {receiptText}
         </div>
 
@@ -84,7 +84,7 @@ export const ReceiptModal: React.FC<ReceiptModalProps> = ({ sale, settings, onCl
         <div className="flex flex-wrap gap-2 justify-end pt-2">
           <button
             onClick={handleCopy}
-            className="bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-semibold px-3.5 py-2 rounded-lg flex items-center gap-1.5 cursor-pointer"
+            className="bg-zinc-800 hover:bg-zinc-700 text-zinc-800 dark:text-zinc-200 text-xs font-semibold px-3.5 py-2 rounded-lg flex items-center gap-1.5 cursor-pointer"
           >
             <Copy className="w-4 h-4" /> Copy
           </button>

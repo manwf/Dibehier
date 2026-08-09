@@ -186,18 +186,18 @@ export const ReplenishPanel: React.FC<ReplenishPanelProps> = ({
     <div className="space-y-5">
       {/* HEADER & TOGGLE */}
       <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-3">
-        <h2 className="text-lg font-bold text-white flex items-center gap-2">
+        <h2 className="text-lg font-bold text-zinc-900 dark:text-white flex items-center gap-2">
           <RefreshCw className="w-5 h-5 text-indigo-400" />
           <span>Replenish Stock / Inflow Manager</span>
         </h2>
 
-        <div className="flex bg-[#0f0f13] p-1 rounded-xl border border-white/10 gap-1">
+        <div className="flex bg-white dark:bg-[#0f0f13] p-1 rounded-xl border border-zinc-200 dark:border-white/10 gap-1">
           <button
             onClick={() => setMode('single')}
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer flex items-center gap-1.5 ${
               mode === 'single'
                 ? 'bg-indigo-600 text-white shadow-md'
-                : 'text-zinc-400 hover:text-white'
+                : 'text-zinc-500 dark:text-zinc-400 hover:text-white'
             }`}
           >
             <Zap className="w-3.5 h-3.5" /> Single Item
@@ -207,7 +207,7 @@ export const ReplenishPanel: React.FC<ReplenishPanelProps> = ({
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer flex items-center gap-1.5 ${
               mode === 'bulk'
                 ? 'bg-indigo-600 text-white shadow-md'
-                : 'text-zinc-400 hover:text-white'
+                : 'text-zinc-500 dark:text-zinc-400 hover:text-white'
             }`}
           >
             <Package className="w-3.5 h-3.5" /> Bulk Order
@@ -216,11 +216,11 @@ export const ReplenishPanel: React.FC<ReplenishPanelProps> = ({
       </div>
 
       {/* RECOMMENDED LOW STOCK REPLENISHMENT SECTION */}
-      <div className="bg-[#0f0f13] p-5 rounded-2xl border border-amber-500/30 shadow-lg space-y-3">
+      <div className="bg-white dark:bg-[#0f0f13] p-5 rounded-2xl border border-amber-500/30 shadow-lg space-y-3">
         <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-2">
           <div className="flex items-center gap-2">
             <AlertTriangle className="w-5 h-5 text-amber-400" />
-            <h3 className="text-sm font-bold text-white">Recommended Items for Replenishment</h3>
+            <h3 className="text-sm font-bold text-zinc-900 dark:text-white">Recommended Items for Replenishment</h3>
             <span className="bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs px-2 py-0.5 rounded-full font-bold">
               {recommendedProducts.length} Item(s)
             </span>
@@ -248,18 +248,18 @@ export const ReplenishPanel: React.FC<ReplenishPanelProps> = ({
             {recommendedProducts.map(prod => {
               const isOut = prod.qty === 0;
               return (
-                <div key={prod.id} className="bg-[#141419] border border-white/10 p-3 rounded-xl flex flex-col justify-between space-y-2">
+                <div key={prod.id} className="bg-zinc-50 dark:bg-[#141419] border border-zinc-200 dark:border-white/10 p-3 rounded-xl flex flex-col justify-between space-y-2">
                   <div>
                     <div className="flex justify-between items-start gap-1">
-                      <span className="font-bold text-white text-xs">{prod.name}</span>
+                      <span className="font-bold text-zinc-900 dark:text-white text-xs">{prod.name}</span>
                       <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded border ${isOut ? 'bg-rose-500/20 text-rose-300 border-rose-500/30' : 'bg-amber-500/20 text-amber-300 border-amber-500/30'}`}>
                         {isOut ? 'OUT OF STOCK' : `LOW STOCK (${prod.qty})`}
                       </span>
                     </div>
-                    <div className="text-[11px] text-zinc-400 mt-1 space-y-0.5">
+                    <div className="text-[11px] text-zinc-500 dark:text-zinc-400 mt-1 space-y-0.5">
                       <div>Current: <strong className="text-amber-400">{prod.qty} {prod.uom}</strong> (Threshold: {settings.lowStockThreshold || 5})</div>
                       <div>Selling Price: <span className="text-emerald-400">{formatCurrency(prod.price, currency)}</span></div>
-                      {prod.supplier && <div>Supplier: <span className="text-zinc-300">{prod.supplier}</span></div>}
+                      {prod.supplier && <div>Supplier: <span className="text-zinc-700 dark:text-zinc-300">{prod.supplier}</span></div>}
                     </div>
                   </div>
 
@@ -303,8 +303,8 @@ export const ReplenishPanel: React.FC<ReplenishPanelProps> = ({
 
       {/* MODE 1: SINGLE ITEM QUICK REPLENISH */}
       {mode === 'single' && (
-        <form onSubmit={handleExecuteSingle} className="bg-[#0f0f13] p-5 rounded-2xl border border-white/10 shadow-lg space-y-4">
-          <h3 className="text-sm font-bold text-white flex items-center gap-2">
+        <form onSubmit={handleExecuteSingle} className="bg-white dark:bg-[#0f0f13] p-5 rounded-2xl border border-zinc-200 dark:border-white/10 shadow-lg space-y-4">
+          <h3 className="text-sm font-bold text-zinc-900 dark:text-white flex items-center gap-2">
             <Zap className="w-4 h-4 text-indigo-400" />
             <span>Single Product Stock Replenishment</span>
           </h3>
@@ -316,11 +316,11 @@ export const ReplenishPanel: React.FC<ReplenishPanelProps> = ({
           )}
 
           <div>
-            <label className="block text-xs font-semibold text-zinc-300 mb-1">Select Product *</label>
+            <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">Select Product *</label>
             <select
               value={singleProdId}
               onChange={e => handleSingleSelectChange(e.target.value)}
-              className="w-full bg-[#141419] border border-white/10 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-indigo-500"
+              className="w-full bg-zinc-50 dark:bg-[#141419] border border-zinc-200 dark:border-white/10 rounded-lg p-2.5 text-xs text-zinc-900 dark:text-white focus:outline-none focus:border-indigo-500"
             >
               <option value="">-- Choose Product to Replenish --</option>
               {activeProducts.map(p => (
@@ -332,74 +332,74 @@ export const ReplenishPanel: React.FC<ReplenishPanelProps> = ({
           </div>
 
           {selectedSingleProduct && (
-            <div className="bg-[#141419] border border-white/10 p-3 rounded-xl grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-              <div><span className="text-zinc-400">Current Stock:</span> <strong className="text-emerald-400 block font-bold">{selectedSingleProduct.qty} {selectedSingleProduct.uom}</strong></div>
-              <div><span className="text-zinc-400">Current Batch:</span> <strong className="text-zinc-200 block">{selectedSingleProduct.batch || '-'}</strong></div>
-              <div><span className="text-zinc-400">Current Expiry:</span> <strong className="text-zinc-200 block">{selectedSingleProduct.expiry || '-'}</strong></div>
-              <div><span className="text-zinc-400">Selling Price:</span> <strong className="text-indigo-400 block font-bold">{formatCurrency(selectedSingleProduct.price, currency)}</strong></div>
+            <div className="bg-zinc-50 dark:bg-[#141419] border border-zinc-200 dark:border-white/10 p-3 rounded-xl grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+              <div><span className="text-zinc-500 dark:text-zinc-400">Current Stock:</span> <strong className="text-emerald-400 block font-bold">{selectedSingleProduct.qty} {selectedSingleProduct.uom}</strong></div>
+              <div><span className="text-zinc-500 dark:text-zinc-400">Current Batch:</span> <strong className="text-zinc-800 dark:text-zinc-200 block">{selectedSingleProduct.batch || '-'}</strong></div>
+              <div><span className="text-zinc-500 dark:text-zinc-400">Current Expiry:</span> <strong className="text-zinc-800 dark:text-zinc-200 block">{selectedSingleProduct.expiry || '-'}</strong></div>
+              <div><span className="text-zinc-500 dark:text-zinc-400">Selling Price:</span> <strong className="text-indigo-400 block font-bold">{formatCurrency(selectedSingleProduct.price, currency)}</strong></div>
             </div>
           )}
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
             <div>
-              <label className="block text-zinc-400 mb-1">Quantity to Add *</label>
+              <label className="block text-zinc-500 dark:text-zinc-400 mb-1">Quantity to Add *</label>
               <input
                 type="number"
                 min="1"
                 value={singleQty}
                 onChange={e => setSingleQty(e.target.value)}
                 placeholder="e.g. 50"
-                className="w-full bg-[#141419] border border-white/10 rounded-lg p-2 text-white font-bold"
+                className="w-full bg-zinc-50 dark:bg-[#141419] border border-zinc-200 dark:border-white/10 rounded-lg p-2 text-zinc-900 dark:text-white font-bold"
               />
             </div>
             <div>
-              <label className="block text-zinc-400 mb-1">Selling Price ({currency})</label>
+              <label className="block text-zinc-500 dark:text-zinc-400 mb-1">Selling Price ({currency})</label>
               <input
                 type="number"
                 step="0.01"
                 value={singlePrice}
                 onChange={e => setSinglePrice(e.target.value)}
                 placeholder="Update price"
-                className="w-full bg-[#141419] border border-white/10 rounded-lg p-2 text-white"
+                className="w-full bg-zinc-50 dark:bg-[#141419] border border-zinc-200 dark:border-white/10 rounded-lg p-2 text-zinc-900 dark:text-white"
               />
             </div>
             <div>
-              <label className="block text-zinc-400 mb-1">Manufacturer</label>
+              <label className="block text-zinc-500 dark:text-zinc-400 mb-1">Manufacturer</label>
               <input
                 type="text"
                 value={singleMfg}
                 onChange={e => setSingleMfg(e.target.value)}
                 placeholder="Update manufacturer"
-                className="w-full bg-[#141419] border border-white/10 rounded-lg p-2 text-white"
+                className="w-full bg-zinc-50 dark:bg-[#141419] border border-zinc-200 dark:border-white/10 rounded-lg p-2 text-zinc-900 dark:text-white"
               />
             </div>
             <div>
-              <label className="block text-zinc-400 mb-1">Batch / Lot No</label>
+              <label className="block text-zinc-500 dark:text-zinc-400 mb-1">Batch / Lot No</label>
               <input
                 type="text"
                 value={singleBatch}
                 onChange={e => setSingleBatch(e.target.value)}
                 placeholder="Optional BATCH001"
-                className="w-full bg-[#141419] border border-white/10 rounded-lg p-2 text-white"
+                className="w-full bg-zinc-50 dark:bg-[#141419] border border-zinc-200 dark:border-white/10 rounded-lg p-2 text-zinc-900 dark:text-white"
               />
             </div>
             <div>
-              <label className="block text-zinc-400 mb-1">New Expiry Date</label>
+              <label className="block text-zinc-500 dark:text-zinc-400 mb-1">New Expiry Date</label>
               <input
                 type="date"
                 value={singleExpiry}
                 onChange={e => setSingleExpiry(e.target.value)}
-                className="w-full bg-[#141419] border border-white/10 rounded-lg p-2 text-white"
+                className="w-full bg-zinc-50 dark:bg-[#141419] border border-zinc-200 dark:border-white/10 rounded-lg p-2 text-zinc-900 dark:text-white"
               />
             </div>
             <div>
-              <label className="block text-zinc-400 mb-1">Supplier / Distributor</label>
+              <label className="block text-zinc-500 dark:text-zinc-400 mb-1">Supplier / Distributor</label>
               <input
                 type="text"
                 value={singleSupplier}
                 onChange={e => setSingleSupplier(e.target.value)}
                 placeholder="e.g. MediSource"
-                className="w-full bg-[#141419] border border-white/10 rounded-lg p-2 text-white"
+                className="w-full bg-zinc-50 dark:bg-[#141419] border border-zinc-200 dark:border-white/10 rounded-lg p-2 text-zinc-900 dark:text-white"
               />
             </div>
           </div>
@@ -417,9 +417,9 @@ export const ReplenishPanel: React.FC<ReplenishPanelProps> = ({
 
       {/* MODE 2: BULK MULTI-ITEM REPLENISHMENT */}
       {mode === 'bulk' && (
-        <div className="bg-[#0f0f13] p-5 rounded-2xl border border-white/10 shadow-lg space-y-4">
+        <div className="bg-white dark:bg-[#0f0f13] p-5 rounded-2xl border border-zinc-200 dark:border-white/10 shadow-lg space-y-4">
           <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-3">
-            <h3 className="text-sm font-bold text-white flex items-center gap-2">
+            <h3 className="text-sm font-bold text-zinc-900 dark:text-white flex items-center gap-2">
               <Package className="w-4 h-4 text-indigo-400" />
               <span>Bulk Multi-Item Replenishment Order</span>
             </h3>
@@ -433,7 +433,7 @@ export const ReplenishPanel: React.FC<ReplenishPanelProps> = ({
               </button>
               <button
                 onClick={() => setBulkCart([])}
-                className="bg-zinc-800 hover:bg-zinc-700 text-zinc-300 text-xs font-semibold px-3 py-1.5 rounded-lg flex items-center gap-1 cursor-pointer"
+                className="bg-zinc-800 hover:bg-zinc-700 text-zinc-700 dark:text-zinc-300 text-xs font-semibold px-3 py-1.5 rounded-lg flex items-center gap-1 cursor-pointer"
               >
                 Clear
               </button>
@@ -441,13 +441,13 @@ export const ReplenishPanel: React.FC<ReplenishPanelProps> = ({
           </div>
 
           {/* BULK ADD BAR */}
-          <div className="bg-[#141419] p-3 rounded-xl border border-white/10 flex flex-col sm:flex-row gap-3 items-end text-xs">
+          <div className="bg-zinc-50 dark:bg-[#141419] p-3 rounded-xl border border-zinc-200 dark:border-white/10 flex flex-col sm:flex-row gap-3 items-end text-xs">
             <div className="flex-1">
-              <label className="block text-zinc-400 mb-1">Add Product to Replenishment Order:</label>
+              <label className="block text-zinc-500 dark:text-zinc-400 mb-1">Add Product to Replenishment Order:</label>
               <select
                 value={bulkSelectedProdId}
                 onChange={e => setBulkSelectedProdId(e.target.value ? parseInt(e.target.value, 10) : '')}
-                className="w-full bg-[#0f0f13] border border-white/10 rounded-lg p-2 text-white focus:outline-none focus:border-indigo-500"
+                className="w-full bg-white dark:bg-[#0f0f13] border border-zinc-200 dark:border-white/10 rounded-lg p-2 text-zinc-900 dark:text-white focus:outline-none focus:border-indigo-500"
               >
                 <option value="">-- Choose Product --</option>
                 {activeProducts.map(p => (
@@ -459,13 +459,13 @@ export const ReplenishPanel: React.FC<ReplenishPanelProps> = ({
             </div>
 
             <div className="w-full sm:w-28">
-              <label className="block text-zinc-400 mb-1">Qty to Add:</label>
+              <label className="block text-zinc-500 dark:text-zinc-400 mb-1">Qty to Add:</label>
               <input
                 type="number"
                 min="1"
                 value={bulkAddQty}
                 onChange={e => setBulkAddQty(parseInt(e.target.value, 10) || 1)}
-                className="w-full bg-[#0f0f13] border border-white/10 rounded-lg p-2 text-white font-bold text-center"
+                className="w-full bg-white dark:bg-[#0f0f13] border border-zinc-200 dark:border-white/10 rounded-lg p-2 text-zinc-900 dark:text-white font-bold text-center"
               />
             </div>
 
@@ -478,9 +478,9 @@ export const ReplenishPanel: React.FC<ReplenishPanelProps> = ({
           </div>
 
           {/* BULK TABLE */}
-          <div className="bg-[#141419] border border-white/10 rounded-xl overflow-x-auto">
+          <div className="bg-zinc-50 dark:bg-[#141419] border border-zinc-200 dark:border-white/10 rounded-xl overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-[#0a0a0d] border-b border-white/10 text-zinc-400 uppercase font-semibold text-[11px]">
+              <thead className="bg-zinc-100 dark:bg-[#0a0a0d] border-b border-zinc-200 dark:border-white/10 text-zinc-500 dark:text-zinc-400 uppercase font-semibold text-[11px]">
                 <tr>
                   <th className="p-3">Product</th>
                   <th className="p-3">Current</th>
@@ -494,7 +494,7 @@ export const ReplenishPanel: React.FC<ReplenishPanelProps> = ({
                   <th className="p-3 text-center">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/5 text-zinc-300">
+              <tbody className="divide-y divide-white/5 text-zinc-700 dark:text-zinc-300">
                 {bulkCart.length === 0 ? (
                   <tr>
                     <td colSpan={10} className="p-6 text-center text-zinc-500 italic">
@@ -513,7 +513,7 @@ export const ReplenishPanel: React.FC<ReplenishPanelProps> = ({
 
                     return (
                       <tr key={idx} className="hover:bg-white/[0.02]">
-                        <td className="p-3 font-semibold text-white">
+                        <td className="p-3 font-semibold text-zinc-900 dark:text-white">
                           {product.name}
                           {isVariant && (
                             <span className="ml-1 text-[10px] bg-teal-500/20 text-teal-300 border border-teal-500/30 px-1.5 py-0.5 rounded">
@@ -521,14 +521,14 @@ export const ReplenishPanel: React.FC<ReplenishPanelProps> = ({
                             </span>
                           )}
                         </td>
-                        <td className="p-3 text-zinc-400">{product.qty} {product.uom}</td>
+                        <td className="p-3 text-zinc-500 dark:text-zinc-400">{product.qty} {product.uom}</td>
                         <td className="p-3">
                           <input
                             type="number"
                             min="1"
                             value={item.qty}
                             onChange={e => handleUpdateBulkCartField(idx, 'qty', e.target.value)}
-                            className="w-16 bg-[#0f0f13] border border-white/10 rounded text-center p-1 font-bold text-white"
+                            className="w-16 bg-white dark:bg-[#0f0f13] border border-zinc-200 dark:border-white/10 rounded text-center p-1 font-bold text-zinc-900 dark:text-white"
                           />
                         </td>
                         <td className="p-3 font-bold text-emerald-400">{newTotal}</td>
@@ -538,7 +538,7 @@ export const ReplenishPanel: React.FC<ReplenishPanelProps> = ({
                             step="0.01"
                             value={item.price}
                             onChange={e => handleUpdateBulkCartField(idx, 'price', e.target.value)}
-                            className="w-20 bg-[#0f0f13] border border-white/10 rounded p-1 text-white"
+                            className="w-20 bg-white dark:bg-[#0f0f13] border border-zinc-200 dark:border-white/10 rounded p-1 text-zinc-900 dark:text-white"
                           />
                         </td>
                         <td className="p-3">
@@ -546,7 +546,7 @@ export const ReplenishPanel: React.FC<ReplenishPanelProps> = ({
                             type="text"
                             value={item.manufacturer}
                             onChange={e => handleUpdateBulkCartField(idx, 'manufacturer', e.target.value)}
-                            className="w-24 bg-[#0f0f13] border border-white/10 rounded p-1 text-white"
+                            className="w-24 bg-white dark:bg-[#0f0f13] border border-zinc-200 dark:border-white/10 rounded p-1 text-zinc-900 dark:text-white"
                           />
                         </td>
                         <td className="p-3">
@@ -554,7 +554,7 @@ export const ReplenishPanel: React.FC<ReplenishPanelProps> = ({
                             type="text"
                             value={item.batch}
                             onChange={e => handleUpdateBulkCartField(idx, 'batch', e.target.value)}
-                            className="w-20 bg-[#0f0f13] border border-white/10 rounded p-1 text-white"
+                            className="w-20 bg-white dark:bg-[#0f0f13] border border-zinc-200 dark:border-white/10 rounded p-1 text-zinc-900 dark:text-white"
                           />
                         </td>
                         <td className="p-3">
@@ -562,7 +562,7 @@ export const ReplenishPanel: React.FC<ReplenishPanelProps> = ({
                             type="date"
                             value={item.expiry}
                             onChange={e => handleUpdateBulkCartField(idx, 'expiry', e.target.value)}
-                            className="w-28 bg-[#0f0f13] border border-white/10 rounded p-1 text-white text-[11px]"
+                            className="w-28 bg-white dark:bg-[#0f0f13] border border-zinc-200 dark:border-white/10 rounded p-1 text-zinc-900 dark:text-white text-[11px]"
                           />
                         </td>
                         <td className="p-3">
@@ -571,7 +571,7 @@ export const ReplenishPanel: React.FC<ReplenishPanelProps> = ({
                             value={item.supplier || ''}
                             onChange={e => handleUpdateBulkCartField(idx, 'supplier', e.target.value)}
                             placeholder="Supplier"
-                            className="w-24 bg-[#0f0f13] border border-white/10 rounded p-1 text-white text-[11px]"
+                            className="w-24 bg-white dark:bg-[#0f0f13] border border-zinc-200 dark:border-white/10 rounded p-1 text-zinc-900 dark:text-white text-[11px]"
                           />
                         </td>
                         <td className="p-3 text-center">
@@ -591,8 +591,8 @@ export const ReplenishPanel: React.FC<ReplenishPanelProps> = ({
           </div>
 
           <div className="flex justify-between items-center pt-2">
-            <div className="text-xs text-zinc-400">
-              Total Items: <strong className="text-white">{bulkCart.length}</strong> • Total Units: <strong className="text-emerald-400">{bulkCart.reduce((sum, i) => sum + i.qty, 0)}</strong>
+            <div className="text-xs text-zinc-500 dark:text-zinc-400">
+              Total Items: <strong className="text-zinc-900 dark:text-white">{bulkCart.length}</strong> • Total Units: <strong className="text-emerald-400">{bulkCart.reduce((sum, i) => sum + i.qty, 0)}</strong>
             </div>
 
             <button

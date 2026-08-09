@@ -114,7 +114,7 @@ export const InventoryCountPanel: React.FC<InventoryCountPanelProps> = ({
     <div className="space-y-5">
       {/* HEADER & SUMMARY BAR */}
       <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-3">
-        <h2 className="text-lg font-bold text-white flex items-center gap-2">
+        <h2 className="text-lg font-bold text-zinc-900 dark:text-white flex items-center gap-2">
           <ClipboardList className="w-5 h-5 text-indigo-400" />
           <span>Physical Inventory Count & Audit</span>
         </h2>
@@ -128,7 +128,7 @@ export const InventoryCountPanel: React.FC<InventoryCountPanelProps> = ({
           </button>
           <button
             onClick={handleReset}
-            className="bg-zinc-800 hover:bg-zinc-700 text-zinc-300 text-xs font-semibold px-3 py-2 rounded-lg flex items-center gap-1.5 transition cursor-pointer"
+            className="bg-zinc-800 hover:bg-zinc-700 text-zinc-700 dark:text-zinc-300 text-xs font-semibold px-3 py-2 rounded-lg flex items-center gap-1.5 transition cursor-pointer"
           >
             <RefreshCw className="w-3.5 h-3.5" /> Reset
           </button>
@@ -137,17 +137,17 @@ export const InventoryCountPanel: React.FC<InventoryCountPanelProps> = ({
 
       {/* KPI METRICS BAR */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <div className="bg-[#0f0f13] p-3.5 rounded-xl border border-white/10">
-          <div className="text-[11px] text-zinc-400 font-semibold uppercase">Items to Audit</div>
-          <div className="text-xl font-bold text-white mt-1">{filteredProducts.length}</div>
+        <div className="bg-white dark:bg-[#0f0f13] p-3.5 rounded-xl border border-zinc-200 dark:border-white/10">
+          <div className="text-[11px] text-zinc-500 dark:text-zinc-400 font-semibold uppercase">Items to Audit</div>
+          <div className="text-xl font-bold text-zinc-900 dark:text-white mt-1">{filteredProducts.length}</div>
         </div>
-        <div className="bg-[#0f0f13] p-3.5 rounded-xl border border-amber-500/20">
+        <div className="bg-white dark:bg-[#0f0f13] p-3.5 rounded-xl border border-amber-500/20">
           <div className="text-[11px] text-amber-400 font-semibold uppercase">Discrepancies Detected</div>
           <div className="text-xl font-bold text-amber-300 mt-1">{discrepanciesCount}</div>
         </div>
-        <div className="bg-[#0f0f13] p-3.5 rounded-xl border border-indigo-500/20">
+        <div className="bg-white dark:bg-[#0f0f13] p-3.5 rounded-xl border border-indigo-500/20">
           <div className="text-[11px] text-indigo-400 font-semibold uppercase">Net Qty Variance</div>
-          <div className={`text-xl font-bold mt-1 ${netVariance < 0 ? 'text-rose-400' : netVariance > 0 ? 'text-emerald-400' : 'text-zinc-200'}`}>
+          <div className={`text-xl font-bold mt-1 ${netVariance < 0 ? 'text-rose-400' : netVariance > 0 ? 'text-emerald-400' : 'text-zinc-800 dark:text-zinc-200'}`}>
             {netVariance > 0 ? `+${netVariance}` : netVariance}
           </div>
         </div>
@@ -156,20 +156,20 @@ export const InventoryCountPanel: React.FC<InventoryCountPanelProps> = ({
       {/* FILTERS & SEARCH */}
       <div className="flex flex-col sm:flex-row gap-3">
         <div className="relative flex-1">
-          <Search className="w-4 h-4 text-zinc-400 absolute left-3 top-2.5" />
+          <Search className="w-4 h-4 text-zinc-500 dark:text-zinc-400 absolute left-3 top-2.5" />
           <input
             type="text"
             value={searchQuery}
             onChange={e => setSearchQuery(e.target.value)}
             placeholder="🔍 Search product name, barcode, batch..."
-            className="w-full bg-[#141419] border border-white/10 rounded-xl pl-9 pr-4 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-indigo-500"
+            className="w-full bg-zinc-50 dark:bg-[#141419] border border-zinc-200 dark:border-white/10 rounded-xl pl-9 pr-4 py-2 text-xs text-zinc-900 dark:text-white placeholder-zinc-500 focus:outline-none focus:border-indigo-500"
           />
         </div>
 
         <select
           value={filterMode}
           onChange={e => setFilterMode(e.target.value as any)}
-          className="bg-[#141419] border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-indigo-500"
+          className="bg-zinc-50 dark:bg-[#141419] border border-zinc-200 dark:border-white/10 rounded-xl px-3 py-2 text-xs text-zinc-900 dark:text-white focus:outline-none focus:border-indigo-500"
         >
           <option value="all">All Products</option>
           <option value="discrepancy">Discrepancies Only</option>
@@ -178,9 +178,9 @@ export const InventoryCountPanel: React.FC<InventoryCountPanelProps> = ({
       </div>
 
       {/* TABLE */}
-      <div className="bg-[#0f0f13] border border-white/10 rounded-xl overflow-x-auto">
+      <div className="bg-white dark:bg-[#0f0f13] border border-zinc-200 dark:border-white/10 rounded-xl overflow-x-auto">
         <table className="w-full text-left text-xs">
-          <thead className="bg-[#141419] border-b border-white/10 text-zinc-400 uppercase font-semibold text-[11px]">
+          <thead className="bg-zinc-50 dark:bg-[#141419] border-b border-zinc-200 dark:border-white/10 text-zinc-500 dark:text-zinc-400 uppercase font-semibold text-[11px]">
             <tr>
               <th className="p-3">Product & Generic</th>
               <th className="p-3">Barcode / Batch</th>
@@ -191,7 +191,7 @@ export const InventoryCountPanel: React.FC<InventoryCountPanelProps> = ({
               <th className="p-3 text-center">Action</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-white/5 text-zinc-300">
+          <tbody className="divide-y divide-white/5 text-zinc-700 dark:text-zinc-300">
             {filteredProducts.length === 0 ? (
               <tr>
                 <td colSpan={7} className="p-6 text-center text-zinc-500 italic">
@@ -206,16 +206,16 @@ export const InventoryCountPanel: React.FC<InventoryCountPanelProps> = ({
 
                 return (
                   <tr key={p.id} className="hover:bg-white/[0.02]">
-                    <td className="p-3 font-semibold text-white">
+                    <td className="p-3 font-semibold text-zinc-900 dark:text-white">
                       <div>{p.name}</div>
-                      {p.generic && <div className="text-[11px] text-zinc-400">{p.generic}</div>}
+                      {p.generic && <div className="text-[11px] text-zinc-500 dark:text-zinc-400">{p.generic}</div>}
                     </td>
-                    <td className="p-3 text-zinc-400">
+                    <td className="p-3 text-zinc-500 dark:text-zinc-400">
                       <div>Batch: {p.batch || '-'}</div>
                       {p.barcode && <div className="text-[11px] text-zinc-500">BC: {p.barcode}</div>}
                     </td>
-                    <td className="p-3 font-bold text-zinc-200">
-                      {p.qty} <span className="text-[11px] text-zinc-400 font-normal">{p.uom}</span>
+                    <td className="p-3 font-bold text-zinc-800 dark:text-zinc-200">
+                      {p.qty} <span className="text-[11px] text-zinc-500 dark:text-zinc-400 font-normal">{p.uom}</span>
                     </td>
                     <td className="p-3">
                       <input
@@ -223,7 +223,7 @@ export const InventoryCountPanel: React.FC<InventoryCountPanelProps> = ({
                         min="0"
                         value={currentPhysical}
                         onChange={e => handlePhysicalInput(p.id, e.target.value)}
-                        className="w-20 bg-[#0f0f13] border border-white/15 text-white font-bold text-center py-1 rounded focus:outline-none focus:border-indigo-500"
+                        className="w-20 bg-white dark:bg-[#0f0f13] border border-zinc-300 dark:border-white/15 text-zinc-900 dark:text-white font-bold text-center py-1 rounded focus:outline-none focus:border-indigo-500"
                       />
                     </td>
                     <td className="p-3">
@@ -236,7 +236,7 @@ export const InventoryCountPanel: React.FC<InventoryCountPanelProps> = ({
                           {diff}
                         </span>
                       ) : (
-                        <span className="px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-400 font-medium">
+                        <span className="px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-500 dark:text-zinc-400 font-medium">
                           0
                         </span>
                       )}
@@ -247,7 +247,7 @@ export const InventoryCountPanel: React.FC<InventoryCountPanelProps> = ({
                         value={reason}
                         onChange={e => handleReasonInput(p.id, e.target.value)}
                         placeholder="Reason / audit note"
-                        className="w-full bg-[#0f0f13] border border-white/10 text-white text-xs px-2 py-1 rounded focus:outline-none focus:border-indigo-500"
+                        className="w-full bg-white dark:bg-[#0f0f13] border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white text-xs px-2 py-1 rounded focus:outline-none focus:border-indigo-500"
                       />
                     </td>
                     <td className="p-3 text-center">

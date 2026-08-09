@@ -198,13 +198,13 @@ export const ReportsPanel: React.FC<ReportsPanelProps> = ({
   return (
     <div className="space-y-6">
       {/* QUICK DAILY SHARE BANNER */}
-      <div className="bg-[#141419] p-4 rounded-2xl border border-white/10 flex flex-col md:flex-row justify-between md:items-center gap-3">
+      <div className="bg-zinc-50 dark:bg-[#141419] p-4 rounded-2xl border border-zinc-200 dark:border-white/10 flex flex-col md:flex-row justify-between md:items-center gap-3">
         <div>
-          <h3 className="text-sm font-bold text-white flex items-center gap-2">
+          <h3 className="text-sm font-bold text-zinc-900 dark:text-white flex items-center gap-2">
             <Send className="w-4 h-4 text-emerald-400" />
             <span>Send Daily Report via WhatsApp & Telegram</span>
           </h3>
-          <p className="text-xs text-zinc-400 mt-0.5">
+          <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
             Instantly share revenue, inventory valuation, and low stock reorder list.
           </p>
         </div>
@@ -230,7 +230,7 @@ export const ReportsPanel: React.FC<ReportsPanelProps> = ({
           </button>
           <button
             onClick={onEmailReport}
-            className="bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-semibold px-3 py-1.5 rounded-lg flex items-center gap-1.5 cursor-pointer"
+            className="bg-zinc-800 hover:bg-zinc-700 text-zinc-800 dark:text-zinc-200 text-xs font-semibold px-3 py-1.5 rounded-lg flex items-center gap-1.5 cursor-pointer"
           >
             <Mail className="w-3.5 h-3.5" /> Email
           </button>
@@ -238,10 +238,10 @@ export const ReportsPanel: React.FC<ReportsPanelProps> = ({
       </div>
 
       {/* SALES & REVENUE ANALYTICS SECTION */}
-      <div className="bg-[#0f0f13] p-5 rounded-2xl border border-white/10 shadow-lg space-y-4">
+      <div className="bg-white dark:bg-[#0f0f13] p-5 rounded-2xl border border-zinc-200 dark:border-white/10 shadow-lg space-y-4">
         <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-3">
           <div>
-            <h3 className="text-base font-bold text-white flex items-center gap-2">
+            <h3 className="text-base font-bold text-zinc-900 dark:text-white flex items-center gap-2">
               <TrendingUp className="w-5 h-5 text-indigo-400" />
               <span>Sales & Revenue Analytics Report</span>
             </h3>
@@ -261,8 +261,8 @@ export const ReportsPanel: React.FC<ReportsPanelProps> = ({
         </div>
 
         {/* PRESET FILTER BUTTONS & DATE PICKER */}
-        <div className="bg-[#141419] p-3.5 rounded-xl border border-white/10 space-y-3">
-          <div className="text-xs font-semibold text-zinc-400 flex items-center gap-1.5">
+        <div className="bg-zinc-50 dark:bg-[#141419] p-3.5 rounded-xl border border-zinc-200 dark:border-white/10 space-y-3">
+          <div className="text-xs font-semibold text-zinc-500 dark:text-zinc-400 flex items-center gap-1.5">
             <Calendar className="w-3.5 h-3.5 text-indigo-400" /> Filter Period Preset:
           </div>
 
@@ -274,7 +274,7 @@ export const ReportsPanel: React.FC<ReportsPanelProps> = ({
                 className={`px-3 py-1 rounded-lg text-xs font-semibold transition cursor-pointer ${
                   filter.preset === p
                     ? 'bg-indigo-600 text-white shadow'
-                    : 'bg-zinc-800 hover:bg-zinc-700 text-zinc-300'
+                    : 'bg-zinc-800 hover:bg-zinc-700 text-zinc-700 dark:text-zinc-300'
                 }`}
               >
                 {p === 'today' ? 'Today' : p === 'yesterday' ? 'Yesterday' : p === 'thisWeek' ? 'This Week' : p === 'thisMonth' ? 'This Month' : p === 'last30Days' ? 'Last 30 Days' : p === 'ytd' ? 'Year to Date' : 'All Time'}
@@ -283,23 +283,23 @@ export const ReportsPanel: React.FC<ReportsPanelProps> = ({
           </div>
 
           {/* CUSTOM RANGE INPUTS */}
-          <div className="flex flex-wrap items-center gap-3 pt-2 text-xs border-t border-white/5">
+          <div className="flex flex-wrap items-center gap-3 pt-2 text-xs border-t border-zinc-200 dark:border-white/5">
             <div className="flex items-center gap-2">
-              <span className="text-zinc-400">From:</span>
+              <span className="text-zinc-500 dark:text-zinc-400">From:</span>
               <input
                 type="date"
                 value={filter.startDate}
                 onChange={e => setFilter({ ...filter, preset: 'custom', startDate: e.target.value })}
-                className="bg-[#0f0f13] border border-white/10 text-white rounded px-2.5 py-1"
+                className="bg-white dark:bg-[#0f0f13] border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white rounded px-2.5 py-1"
               />
             </div>
             <div className="flex items-center gap-2">
-              <span className="text-zinc-400">To:</span>
+              <span className="text-zinc-500 dark:text-zinc-400">To:</span>
               <input
                 type="date"
                 value={filter.endDate}
                 onChange={e => setFilter({ ...filter, preset: 'custom', endDate: e.target.value })}
-                className="bg-[#0f0f13] border border-white/10 text-white rounded px-2.5 py-1"
+                className="bg-white dark:bg-[#0f0f13] border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white rounded px-2.5 py-1"
               />
             </div>
           </div>
@@ -307,30 +307,30 @@ export const ReportsPanel: React.FC<ReportsPanelProps> = ({
 
         {/* KPI SUMMARY CARDS */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <div className="bg-[#141419] p-3.5 rounded-xl border border-emerald-500/20">
+          <div className="bg-zinc-50 dark:bg-[#141419] p-3.5 rounded-xl border border-emerald-500/20">
             <div className="text-[11px] font-semibold text-emerald-400 uppercase">Period Revenue</div>
-            <div className="text-lg font-bold text-white mt-1">{formatCurrency(periodRevenue, currency)}</div>
+            <div className="text-lg font-bold text-zinc-900 dark:text-white mt-1">{formatCurrency(periodRevenue, currency)}</div>
           </div>
-          <div className="bg-[#141419] p-3.5 rounded-xl border border-sky-500/20">
+          <div className="bg-zinc-50 dark:bg-[#141419] p-3.5 rounded-xl border border-sky-500/20">
             <div className="text-[11px] font-semibold text-sky-400 uppercase">Completed Orders</div>
-            <div className="text-lg font-bold text-white mt-1">{periodOrders}</div>
+            <div className="text-lg font-bold text-zinc-900 dark:text-white mt-1">{periodOrders}</div>
           </div>
-          <div className="bg-[#141419] p-3.5 rounded-xl border border-purple-500/20">
+          <div className="bg-zinc-50 dark:bg-[#141419] p-3.5 rounded-xl border border-purple-500/20">
             <div className="text-[11px] font-semibold text-purple-400 uppercase">Units Sold</div>
-            <div className="text-lg font-bold text-white mt-1">{periodUnits}</div>
+            <div className="text-lg font-bold text-zinc-900 dark:text-white mt-1">{periodUnits}</div>
           </div>
-          <div className="bg-[#141419] p-3.5 rounded-xl border border-amber-500/20">
+          <div className="bg-zinc-50 dark:bg-[#141419] p-3.5 rounded-xl border border-amber-500/20">
             <div className="text-[11px] font-semibold text-amber-400 uppercase">Avg Order Value (AOV)</div>
-            <div className="text-lg font-bold text-white mt-1">{formatCurrency(aov, currency)}</div>
+            <div className="text-lg font-bold text-zinc-900 dark:text-white mt-1">{formatCurrency(aov, currency)}</div>
           </div>
         </div>
 
         {/* TOP SELLING PRODUCTS */}
         <div>
-          <h4 className="text-xs font-bold text-white mb-2">🏆 Top Selling Products (Selected Period)</h4>
-          <div className="bg-[#141419] border border-white/10 rounded-xl overflow-x-auto">
+          <h4 className="text-xs font-bold text-zinc-900 dark:text-white mb-2">🏆 Top Selling Products (Selected Period)</h4>
+          <div className="bg-zinc-50 dark:bg-[#141419] border border-zinc-200 dark:border-white/10 rounded-xl overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-[#0a0a0d] border-b border-white/10 text-zinc-400 uppercase font-semibold text-[11px]">
+              <thead className="bg-zinc-100 dark:bg-[#0a0a0d] border-b border-zinc-200 dark:border-white/10 text-zinc-500 dark:text-zinc-400 uppercase font-semibold text-[11px]">
                 <tr>
                   <th className="p-2.5 w-8">#</th>
                   <th className="p-2.5">Product Name</th>
@@ -339,7 +339,7 @@ export const ReportsPanel: React.FC<ReportsPanelProps> = ({
                   <th className="p-2.5">Revenue Share</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/5 text-zinc-300">
+              <tbody className="divide-y divide-white/5 text-zinc-700 dark:text-zinc-300">
                 {topProductsList.length === 0 ? (
                   <tr>
                     <td colSpan={5} className="p-4 text-center text-zinc-500 italic">No sales recorded in selected period.</td>
@@ -349,8 +349,8 @@ export const ReportsPanel: React.FC<ReportsPanelProps> = ({
                     const share = periodRevenue > 0 ? ((p.revenue / periodRevenue) * 100).toFixed(1) : '0.0';
                     return (
                       <tr key={idx} className="hover:bg-white/[0.02]">
-                        <td className="p-2.5 font-bold text-zinc-400">{idx + 1}</td>
-                        <td className="p-2.5 font-semibold text-white">{p.name}</td>
+                        <td className="p-2.5 font-bold text-zinc-500 dark:text-zinc-400">{idx + 1}</td>
+                        <td className="p-2.5 font-semibold text-zinc-900 dark:text-white">{p.name}</td>
                         <td className="p-2.5"><span className="bg-purple-500/20 text-purple-300 px-2 py-0.5 rounded text-[11px] font-semibold">{p.qty} units</span></td>
                         <td className="p-2.5 font-bold text-emerald-400">{formatCurrency(p.revenue, currency)}</td>
                         <td className="p-2.5">
@@ -372,10 +372,10 @@ export const ReportsPanel: React.FC<ReportsPanelProps> = ({
 
         {/* ORDER TRANSACTIONS LOG */}
         <div>
-          <h4 className="text-xs font-bold text-white mb-2">🧾 Order Transactions Log (Selected Period)</h4>
-          <div className="bg-[#141419] border border-white/10 rounded-xl overflow-x-auto">
+          <h4 className="text-xs font-bold text-zinc-900 dark:text-white mb-2">🧾 Order Transactions Log (Selected Period)</h4>
+          <div className="bg-zinc-50 dark:bg-[#141419] border border-zinc-200 dark:border-white/10 rounded-xl overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-[#0a0a0d] border-b border-white/10 text-zinc-400 uppercase font-semibold text-[11px]">
+              <thead className="bg-zinc-100 dark:bg-[#0a0a0d] border-b border-zinc-200 dark:border-white/10 text-zinc-500 dark:text-zinc-400 uppercase font-semibold text-[11px]">
                 <tr>
                   <th className="p-2.5">Order ID</th>
                   <th className="p-2.5">Date & Time</th>
@@ -385,7 +385,7 @@ export const ReportsPanel: React.FC<ReportsPanelProps> = ({
                   <th className="p-2.5 text-center">Receipt</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/5 text-zinc-300">
+              <tbody className="divide-y divide-white/5 text-zinc-700 dark:text-zinc-300">
                 {filteredSales.length === 0 ? (
                   <tr>
                     <td colSpan={6} className="p-4 text-center text-zinc-500 italic">No transactions in selected period.</td>
@@ -394,9 +394,9 @@ export const ReportsPanel: React.FC<ReportsPanelProps> = ({
                   [...filteredSales].sort((a, b) => b.timestamp - a.timestamp).map(s => (
                     <tr key={s.id} className="hover:bg-white/[0.02]">
                       <td className="p-2.5 font-bold text-sky-400 font-mono">{s.id}</td>
-                      <td className="p-2.5 text-zinc-400">{s.dateStr} {s.timeStr}</td>
+                      <td className="p-2.5 text-zinc-500 dark:text-zinc-400">{s.dateStr} {s.timeStr}</td>
                       <td className="p-2.5 truncate max-w-[200px]">{s.items}</td>
-                      <td className="p-2.5"><span className="bg-zinc-800 text-zinc-300 px-2 py-0.5 rounded text-[11px]">{s.cashier}</span></td>
+                      <td className="p-2.5"><span className="bg-zinc-800 text-zinc-700 dark:text-zinc-300 px-2 py-0.5 rounded text-[11px]">{s.cashier}</span></td>
                       <td className="p-2.5 text-right font-bold text-emerald-400">{formatCurrency(s.total, currency)}</td>
                       <td className="p-2.5 text-center">
                         <button
@@ -416,9 +416,9 @@ export const ReportsPanel: React.FC<ReportsPanelProps> = ({
       </div>
 
       {/* EXPIRY STATUS REPORT */}
-      <div className="bg-[#0f0f13] p-5 rounded-2xl border border-white/10 shadow-lg space-y-3">
+      <div className="bg-white dark:bg-[#0f0f13] p-5 rounded-2xl border border-zinc-200 dark:border-white/10 shadow-lg space-y-3">
         <div className="flex justify-between items-center">
-          <h3 className="text-sm font-bold text-white flex items-center gap-2">
+          <h3 className="text-sm font-bold text-zinc-900 dark:text-white flex items-center gap-2">
             <ShieldAlert className="w-4 h-4 text-amber-400" />
             <span>Expiry Status Report</span>
           </h3>
@@ -430,9 +430,9 @@ export const ReportsPanel: React.FC<ReportsPanelProps> = ({
           </button>
         </div>
 
-        <div className="bg-[#141419] border border-white/10 rounded-xl overflow-x-auto">
+        <div className="bg-zinc-50 dark:bg-[#141419] border border-zinc-200 dark:border-white/10 rounded-xl overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-[#0a0a0d] border-b border-white/10 text-zinc-400 uppercase font-semibold text-[11px]">
+            <thead className="bg-zinc-100 dark:bg-[#0a0a0d] border-b border-zinc-200 dark:border-white/10 text-zinc-500 dark:text-zinc-400 uppercase font-semibold text-[11px]">
               <tr>
                 <th className="p-2.5">Product</th>
                 <th className="p-2.5">Manufacturer</th>
@@ -443,7 +443,7 @@ export const ReportsPanel: React.FC<ReportsPanelProps> = ({
                 <th className="p-2.5">Status</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/5 text-zinc-300">
+            <tbody className="divide-y divide-white/5 text-zinc-700 dark:text-zinc-300">
               {sortedExpiryProducts.length === 0 ? (
                 <tr>
                   <td colSpan={7} className="p-4 text-center text-zinc-500 italic">No products available.</td>
@@ -457,10 +457,10 @@ export const ReportsPanel: React.FC<ReportsPanelProps> = ({
 
                   return (
                     <tr key={p.id} className="hover:bg-white/[0.02]">
-                      <td className="p-2.5 font-semibold text-white">{p.name}</td>
-                      <td className="p-2.5 text-zinc-400">{p.manufacturer}</td>
-                      <td className="p-2.5 text-zinc-400">{p.batch || '-'}</td>
-                      <td className="p-2.5 font-bold text-zinc-200">{p.qty}</td>
+                      <td className="p-2.5 font-semibold text-zinc-900 dark:text-white">{p.name}</td>
+                      <td className="p-2.5 text-zinc-500 dark:text-zinc-400">{p.manufacturer}</td>
+                      <td className="p-2.5 text-zinc-500 dark:text-zinc-400">{p.batch || '-'}</td>
+                      <td className="p-2.5 font-bold text-zinc-800 dark:text-zinc-200">{p.qty}</td>
                       <td className="p-2.5 font-mono">{p.expiry}</td>
                       <td className="p-2.5 font-mono">{days === Infinity ? 'N/A' : days < 0 ? `${Math.abs(days)} days ago` : `${days} days`}</td>
                       <td className="p-2.5">{statusTag}</td>

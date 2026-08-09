@@ -112,22 +112,22 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({ usersList, onLoginSucces
   };
 
   return (
-    <div className="min-h-screen bg-[#0a0a0b] flex flex-col justify-center items-center p-4">
-      <div className="w-full max-w-md bg-[#0f0f13] p-8 rounded-2xl border border-white/10 shadow-2xl">
+    <div className="min-h-screen bg-zinc-100 dark:bg-[#0a0a0b] flex flex-col justify-center items-center p-4">
+      <div className="w-full max-w-md bg-white dark:bg-[#0f0f13] p-8 rounded-2xl border border-zinc-200 dark:border-white/10 shadow-2xl">
         <div className="text-center mb-6">
           <div className="inline-flex p-3 rounded-2xl bg-indigo-600/20 text-indigo-400 border border-indigo-500/30 mb-3 shadow-md">
             <RxLogo className="w-10 h-10" />
           </div>
-          <h1 className="text-2xl font-bold text-white tracking-tight">
+          <h1 className="text-2xl font-bold text-zinc-900 dark:text-white tracking-tight">
             Pharma<span className="text-indigo-400">Pro</span>
           </h1>
-          <p className="text-xs text-zinc-400 mt-1">Pharmacy Management System</p>
+          <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1">Pharmacy Management System</p>
         </div>
 
         {!isSignup ? (
           <form onSubmit={handleLoginSubmit} className="space-y-4">
             <div>
-              <label className="block text-xs font-semibold text-zinc-300 mb-1 flex items-center gap-1.5">
+              <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1 flex items-center gap-1.5">
                 <User className="w-3.5 h-3.5 text-indigo-400" /> Username
               </label>
               <input
@@ -135,12 +135,12 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({ usersList, onLoginSucces
                 value={loginUsername}
                 onChange={e => setLoginUsername(e.target.value)}
                 placeholder="Enter username"
-                className="w-full bg-[#141419] border border-white/10 rounded-lg px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition"
+                className="w-full bg-zinc-50 dark:bg-[#141419] border border-zinc-200 dark:border-white/10 rounded-lg px-3.5 py-2.5 text-sm text-zinc-900 dark:text-white placeholder-zinc-500 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-zinc-300 mb-1 flex items-center gap-1.5">
+              <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1 flex items-center gap-1.5">
                 <KeyRound className="w-3.5 h-3.5 text-indigo-400" /> Password
               </label>
               <input
@@ -148,7 +148,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({ usersList, onLoginSucces
                 value={loginPassword}
                 onChange={e => setLoginPassword(e.target.value)}
                 placeholder="Enter password"
-                className="w-full bg-[#141419] border border-white/10 rounded-lg px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition"
+                className="w-full bg-zinc-50 dark:bg-[#141419] border border-zinc-200 dark:border-white/10 rounded-lg px-3.5 py-2.5 text-sm text-zinc-900 dark:text-white placeholder-zinc-500 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition"
               />
             </div>
 
@@ -165,7 +165,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({ usersList, onLoginSucces
               <LogIn className="w-4 h-4" /> Sign In
             </button>
 
-            <div className="text-center pt-2 text-xs text-zinc-400">
+            <div className="text-center pt-2 text-xs text-zinc-500 dark:text-zinc-400">
               New user?{' '}
               <button
                 type="button"
@@ -179,58 +179,58 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({ usersList, onLoginSucces
         ) : (
           <form onSubmit={handleSignupSubmit} className="space-y-3.5">
             <div>
-              <label className="block text-xs font-semibold text-zinc-300 mb-1">Username *</label>
+              <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">Username *</label>
               <input
                 type="text"
                 value={signupUsername}
                 onChange={e => setSignupUsername(e.target.value)}
                 placeholder="e.g. john_pharma"
-                className="w-full bg-[#141419] border border-white/10 rounded-lg px-3.5 py-2 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-indigo-500"
+                className="w-full bg-zinc-50 dark:bg-[#141419] border border-zinc-200 dark:border-white/10 rounded-lg px-3.5 py-2 text-sm text-zinc-900 dark:text-white placeholder-zinc-500 focus:outline-none focus:border-indigo-500"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-zinc-300 mb-1">Email Address *</label>
+              <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">Email Address *</label>
               <input
                 type="email"
                 value={signupEmail}
                 onChange={e => setSignupEmail(e.target.value)}
                 placeholder="john@pharmapro.com"
-                className="w-full bg-[#141419] border border-white/10 rounded-lg px-3.5 py-2 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-indigo-500"
+                className="w-full bg-zinc-50 dark:bg-[#141419] border border-zinc-200 dark:border-white/10 rounded-lg px-3.5 py-2 text-sm text-zinc-900 dark:text-white placeholder-zinc-500 focus:outline-none focus:border-indigo-500"
               />
             </div>
 
             <div className="grid grid-cols-2 gap-2">
               <div>
-                <label className="block text-xs font-semibold text-zinc-300 mb-1">Password *</label>
+                <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">Password *</label>
                 <input
                   type="password"
                   value={signupPassword}
                   onChange={e => setSignupPassword(e.target.value)}
                   placeholder="Min 4 chars"
-                  className="w-full bg-[#141419] border border-white/10 rounded-lg px-3 py-2 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-indigo-500"
+                  className="w-full bg-zinc-50 dark:bg-[#141419] border border-zinc-200 dark:border-white/10 rounded-lg px-3 py-2 text-sm text-zinc-900 dark:text-white placeholder-zinc-500 focus:outline-none focus:border-indigo-500"
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-zinc-300 mb-1">Confirm *</label>
+                <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">Confirm *</label>
                 <input
                   type="password"
                   value={signupConfirm}
                   onChange={e => setSignupConfirm(e.target.value)}
                   placeholder="Re-enter"
-                  className="w-full bg-[#141419] border border-white/10 rounded-lg px-3 py-2 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-indigo-500"
+                  className="w-full bg-zinc-50 dark:bg-[#141419] border border-zinc-200 dark:border-white/10 rounded-lg px-3 py-2 text-sm text-zinc-900 dark:text-white placeholder-zinc-500 focus:outline-none focus:border-indigo-500"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-zinc-300 mb-1 flex items-center gap-1">
+              <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1 flex items-center gap-1">
                 <Shield className="w-3.5 h-3.5 text-indigo-400" /> User Role
               </label>
               <select
                 value={signupRole}
                 onChange={e => setSignupRole(e.target.value as UserRole)}
-                className="w-full bg-[#141419] border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-indigo-500"
+                className="w-full bg-zinc-50 dark:bg-[#141419] border border-zinc-200 dark:border-white/10 rounded-lg px-3 py-2 text-sm text-zinc-900 dark:text-white focus:outline-none focus:border-indigo-500"
               >
                 <option value="Administrator">Administrator (Full Access)</option>
                 <option value="Pharmacist">Pharmacist (Inventory + POS)</option>
@@ -259,7 +259,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({ usersList, onLoginSucces
               <UserPlus className="w-4 h-4" /> Create Account
             </button>
 
-            <div className="text-center pt-2 text-xs text-zinc-400">
+            <div className="text-center pt-2 text-xs text-zinc-500 dark:text-zinc-400">
               Already have an account?{' '}
               <button
                 type="button"
@@ -272,8 +272,8 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({ usersList, onLoginSucces
           </form>
         )}
 
-        <div className="mt-6 pt-4 border-t border-white/10 text-center text-[11px] text-zinc-500">
-          Default Password for Demo Accounts: <strong className="text-zinc-400 font-mono">pharma123</strong>
+        <div className="mt-6 pt-4 border-t border-zinc-200 dark:border-white/10 text-center text-[11px] text-zinc-500">
+          Default Password for Demo Accounts: <strong className="text-zinc-500 dark:text-zinc-400 font-mono">pharma123</strong>
         </div>
       </div>
     </div>

@@ -25,14 +25,14 @@ export const ScrapPanel: React.FC<ScrapPanelProps> = ({
   return (
     <div className="space-y-6">
       {/* SECTION 1: EXPIRED ITEMS PENDING SCRAP */}
-      <div className="bg-[#0f0f13] p-5 rounded-2xl border border-rose-500/30 shadow-lg space-y-4">
+      <div className="bg-white dark:bg-[#0f0f13] p-5 rounded-2xl border border-rose-500/30 shadow-lg space-y-4">
         <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-3">
           <div>
             <h2 className="text-base font-bold text-rose-300 flex items-center gap-2">
               <ShieldAlert className="w-5 h-5 text-rose-400" />
               <span>Expired Items Pending Scrap ({expiredPending.length})</span>
             </h2>
-            <p className="text-xs text-zinc-400 mt-0.5">
+            <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
               Items expired in active inventory. Requires password authorization to scrap.
             </p>
           </div>
@@ -46,9 +46,9 @@ export const ScrapPanel: React.FC<ScrapPanelProps> = ({
           </button>
         </div>
 
-        <div className="bg-[#141419] border border-white/10 rounded-xl overflow-x-auto">
+        <div className="bg-zinc-50 dark:bg-[#141419] border border-zinc-200 dark:border-white/10 rounded-xl overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-[#0a0a0d] border-b border-white/10 text-zinc-400 uppercase font-semibold text-[11px]">
+            <thead className="bg-zinc-100 dark:bg-[#0a0a0d] border-b border-zinc-200 dark:border-white/10 text-zinc-500 dark:text-zinc-400 uppercase font-semibold text-[11px]">
               <tr>
                 <th className="p-3">Product Name</th>
                 <th className="p-3">Manufacturer</th>
@@ -60,7 +60,7 @@ export const ScrapPanel: React.FC<ScrapPanelProps> = ({
                 <th className="p-3 text-center">Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/5 text-zinc-300">
+            <tbody className="divide-y divide-white/5 text-zinc-700 dark:text-zinc-300">
               {expiredPending.length === 0 ? (
                 <tr>
                   <td colSpan={8} className="p-6 text-center text-zinc-500 italic">
@@ -75,8 +75,8 @@ export const ScrapPanel: React.FC<ScrapPanelProps> = ({
                   return (
                     <tr key={p.id} className="hover:bg-white/[0.02]">
                       <td className="p-3 font-semibold text-rose-300">{p.name}</td>
-                      <td className="p-3 text-zinc-400">{p.manufacturer}</td>
-                      <td className="p-3 text-zinc-400">{p.batch || '-'}</td>
+                      <td className="p-3 text-zinc-500 dark:text-zinc-400">{p.manufacturer}</td>
+                      <td className="p-3 text-zinc-500 dark:text-zinc-400">{p.batch || '-'}</td>
                       <td className="p-3 font-bold text-rose-300">{p.qty} {p.uom}</td>
                       <td className="p-3 font-mono">{p.expiry}</td>
                       <td className="p-3">
@@ -103,15 +103,15 @@ export const ScrapPanel: React.FC<ScrapPanelProps> = ({
       </div>
 
       {/* SECTION 2: SCRAPPED / ARCHIVED HISTORY */}
-      <div className="bg-[#0f0f13] p-5 rounded-2xl border border-white/10 shadow-lg space-y-3">
-        <h3 className="text-sm font-bold text-zinc-300 flex items-center gap-2">
-          <Trash2 className="w-4 h-4 text-zinc-400" />
+      <div className="bg-white dark:bg-[#0f0f13] p-5 rounded-2xl border border-zinc-200 dark:border-white/10 shadow-lg space-y-3">
+        <h3 className="text-sm font-bold text-zinc-700 dark:text-zinc-300 flex items-center gap-2">
+          <Trash2 className="w-4 h-4 text-zinc-500 dark:text-zinc-400" />
           <span>Scrapped / Archived Inventory History ({scrappedList.length})</span>
         </h3>
 
-        <div className="bg-[#141419] border border-white/10 rounded-xl overflow-x-auto">
+        <div className="bg-zinc-50 dark:bg-[#141419] border border-zinc-200 dark:border-white/10 rounded-xl overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-[#0a0a0d] border-b border-white/10 text-zinc-400 uppercase font-semibold text-[11px]">
+            <thead className="bg-zinc-100 dark:bg-[#0a0a0d] border-b border-zinc-200 dark:border-white/10 text-zinc-500 dark:text-zinc-400 uppercase font-semibold text-[11px]">
               <tr>
                 <th className="p-3">Product Name</th>
                 <th className="p-3">Manufacturer</th>
@@ -122,7 +122,7 @@ export const ScrapPanel: React.FC<ScrapPanelProps> = ({
                 <th className="p-3 text-center">Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/5 text-zinc-400">
+            <tbody className="divide-y divide-white/5 text-zinc-500 dark:text-zinc-400">
               {scrappedList.length === 0 ? (
                 <tr>
                   <td colSpan={7} className="p-6 text-center text-zinc-500 italic">
@@ -132,7 +132,7 @@ export const ScrapPanel: React.FC<ScrapPanelProps> = ({
               ) : (
                 scrappedList.map(p => (
                   <tr key={p.id} className="hover:bg-white/[0.02]">
-                    <td className="p-3 font-semibold text-zinc-300 line-through">{p.name}</td>
+                    <td className="p-3 font-semibold text-zinc-700 dark:text-zinc-300 line-through">{p.name}</td>
                     <td className="p-3">{p.manufacturer}</td>
                     <td className="p-3">{p.batch || '-'}</td>
                     <td className="p-3">{p.qty} {p.uom}</td>

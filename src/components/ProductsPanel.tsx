@@ -178,11 +178,11 @@ export const ProductsPanel: React.FC<ProductsPanelProps> = ({
       {/* HEADER & ACTION BUTTONS */}
       <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-3">
         <div className="flex items-center gap-2">
-          <h2 className="text-lg font-bold text-white flex items-center gap-2">
+          <h2 className="text-lg font-bold text-zinc-900 dark:text-white flex items-center gap-2">
             <Package className="w-5 h-5 text-indigo-400" />
             <span>Products Catalog</span>
           </h2>
-          <span className="text-xs bg-zinc-800 text-zinc-300 px-2.5 py-0.5 rounded-full font-semibold border border-white/10">
+          <span className="text-xs bg-zinc-800 text-zinc-700 dark:text-zinc-300 px-2.5 py-0.5 rounded-full font-semibold border border-zinc-200 dark:border-white/10">
             {searchQuery ? `${filteredProducts.length} / ${activeProducts.length}` : activeProducts.length}
           </span>
         </div>
@@ -242,79 +242,79 @@ export const ProductsPanel: React.FC<ProductsPanelProps> = ({
           input.onchange = (e: any) => handleFileSelect(e);
           input.click();
         }}
-        className="border-2 border-dashed border-white/15 hover:border-indigo-500 bg-[#0d0d10] hover:bg-indigo-950/10 p-4 rounded-xl text-center cursor-pointer transition"
+        className="border-2 border-dashed border-zinc-300 dark:border-white/15 hover:border-indigo-500 bg-zinc-100 dark:bg-[#0d0d10] hover:bg-indigo-950/10 p-4 rounded-xl text-center cursor-pointer transition"
       >
         <Upload className="w-6 h-6 text-indigo-400 mx-auto mb-1" />
-        <h3 className="text-xs font-bold text-zinc-200">Click or Drag & Drop CSV File</h3>
-        <p className="text-[11px] text-zinc-400 mt-0.5">
+        <h3 className="text-xs font-bold text-zinc-800 dark:text-zinc-200">Click or Drag & Drop CSV File</h3>
+        <p className="text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5">
           Columns: Product Name, Generic Name, Barcode, Price, Quantity, UOM, Manufacturer, Supplier, Expiry Date (YYYY-MM-DD), Batch
         </p>
       </div>
 
       {/* ADD PRODUCT FORM */}
       {showAddForm && (
-        <form onSubmit={handleSaveProductSubmit} className="bg-[#141419] border border-white/10 p-4 rounded-xl space-y-3">
-          <h3 className="text-sm font-bold text-white flex items-center gap-1.5">
+        <form onSubmit={handleSaveProductSubmit} className="bg-zinc-50 dark:bg-[#141419] border border-zinc-200 dark:border-white/10 p-4 rounded-xl space-y-3">
+          <h3 className="text-sm font-bold text-zinc-900 dark:text-white flex items-center gap-1.5">
             <Plus className="w-4 h-4 text-indigo-400" /> New Product Details
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-3 text-xs">
             <div>
-              <label className="block text-zinc-400 mb-1">Product Name *</label>
+              <label className="block text-zinc-500 dark:text-zinc-400 mb-1">Product Name *</label>
               <input
                 type="text"
                 value={prodName}
                 onChange={e => setProdName(e.target.value)}
                 placeholder="e.g. Paracetamol 500mg"
-                className="w-full bg-[#0f0f13] border border-white/10 rounded px-2.5 py-1.5 text-white"
+                className="w-full bg-white dark:bg-[#0f0f13] border border-zinc-200 dark:border-white/10 rounded px-2.5 py-1.5 text-zinc-900 dark:text-white"
               />
             </div>
             <div>
-              <label className="block text-zinc-400 mb-1">Generic Name</label>
+              <label className="block text-zinc-500 dark:text-zinc-400 mb-1">Generic Name</label>
               <input
                 type="text"
                 value={prodGeneric}
                 onChange={e => setProdGeneric(e.target.value)}
                 placeholder="e.g. Paracetamol"
-                className="w-full bg-[#0f0f13] border border-white/10 rounded px-2.5 py-1.5 text-white"
+                className="w-full bg-white dark:bg-[#0f0f13] border border-zinc-200 dark:border-white/10 rounded px-2.5 py-1.5 text-zinc-900 dark:text-white"
               />
             </div>
             <div>
-              <label className="block text-zinc-400 mb-1">Barcode</label>
+              <label className="block text-zinc-500 dark:text-zinc-400 mb-1">Barcode</label>
               <input
                 type="text"
                 value={prodBarcode}
                 onChange={e => setProdBarcode(e.target.value)}
                 placeholder="Optional"
-                className="w-full bg-[#0f0f13] border border-white/10 rounded px-2.5 py-1.5 text-white"
+                className="w-full bg-white dark:bg-[#0f0f13] border border-zinc-200 dark:border-white/10 rounded px-2.5 py-1.5 text-zinc-900 dark:text-white"
               />
             </div>
             <div>
-              <label className="block text-zinc-400 mb-1">Price ({currency}) *</label>
+              <label className="block text-zinc-500 dark:text-zinc-400 mb-1">Price ({currency}) *</label>
               <input
                 type="number"
                 step="0.01"
                 value={prodPrice}
                 onChange={e => setProdPrice(e.target.value)}
                 placeholder="0.00"
-                className="w-full bg-[#0f0f13] border border-white/10 rounded px-2.5 py-1.5 text-white"
+                className="w-full bg-white dark:bg-[#0f0f13] border border-zinc-200 dark:border-white/10 rounded px-2.5 py-1.5 text-zinc-900 dark:text-white"
               />
             </div>
             <div>
-              <label className="block text-zinc-400 mb-1">Quantity *</label>
+              <label className="block text-zinc-500 dark:text-zinc-400 mb-1">Quantity *</label>
               <input
                 type="number"
                 value={prodQty}
                 onChange={e => setProdQty(e.target.value)}
                 placeholder="0"
-                className="w-full bg-[#0f0f13] border border-white/10 rounded px-2.5 py-1.5 text-white"
+                className="w-full bg-white dark:bg-[#0f0f13] border border-zinc-200 dark:border-white/10 rounded px-2.5 py-1.5 text-zinc-900 dark:text-white"
               />
             </div>
             <div>
-              <label className="block text-zinc-400 mb-1">Unit of Measure</label>
+              <label className="block text-zinc-500 dark:text-zinc-400 mb-1">Unit of Measure</label>
               <select
                 value={prodUOM}
                 onChange={e => setProdUOM(e.target.value)}
-                className="w-full bg-[#0f0f13] border border-white/10 rounded px-2.5 py-1.5 text-white"
+                className="w-full bg-white dark:bg-[#0f0f13] border border-zinc-200 dark:border-white/10 rounded px-2.5 py-1.5 text-zinc-900 dark:text-white"
               >
                 <option value="Tablet">Tablet</option>
                 <option value="Capsule">Capsule</option>
@@ -324,42 +324,42 @@ export const ProductsPanel: React.FC<ProductsPanelProps> = ({
               </select>
             </div>
             <div>
-              <label className="block text-zinc-400 mb-1">Manufacturer *</label>
+              <label className="block text-zinc-500 dark:text-zinc-400 mb-1">Manufacturer *</label>
               <input
                 type="text"
                 value={prodManufacturer}
                 onChange={e => setProdManufacturer(e.target.value)}
                 placeholder="e.g. Pfizer"
-                className="w-full bg-[#0f0f13] border border-white/10 rounded px-2.5 py-1.5 text-white"
+                className="w-full bg-white dark:bg-[#0f0f13] border border-zinc-200 dark:border-white/10 rounded px-2.5 py-1.5 text-zinc-900 dark:text-white"
               />
             </div>
             <div>
-              <label className="block text-zinc-400 mb-1">Supplier</label>
+              <label className="block text-zinc-500 dark:text-zinc-400 mb-1">Supplier</label>
               <input
                 type="text"
                 value={prodSupplier}
                 onChange={e => setProdSupplier(e.target.value)}
                 placeholder="e.g. Pharma Distributors"
-                className="w-full bg-[#0f0f13] border border-white/10 rounded px-2.5 py-1.5 text-white"
+                className="w-full bg-white dark:bg-[#0f0f13] border border-zinc-200 dark:border-white/10 rounded px-2.5 py-1.5 text-zinc-900 dark:text-white"
               />
             </div>
             <div>
-              <label className="block text-zinc-400 mb-1">Expiry Date *</label>
+              <label className="block text-zinc-500 dark:text-zinc-400 mb-1">Expiry Date *</label>
               <input
                 type="date"
                 value={prodExpiry}
                 onChange={e => setProdExpiry(e.target.value)}
-                className="w-full bg-[#0f0f13] border border-white/10 rounded px-2.5 py-1.5 text-white"
+                className="w-full bg-white dark:bg-[#0f0f13] border border-zinc-200 dark:border-white/10 rounded px-2.5 py-1.5 text-zinc-900 dark:text-white"
               />
             </div>
             <div>
-              <label className="block text-zinc-400 mb-1">Batch / Lot</label>
+              <label className="block text-zinc-500 dark:text-zinc-400 mb-1">Batch / Lot</label>
               <input
                 type="text"
                 value={prodBatch}
                 onChange={e => setProdBatch(e.target.value)}
                 placeholder="BATCH001"
-                className="w-full bg-[#0f0f13] border border-white/10 rounded px-2.5 py-1.5 text-white"
+                className="w-full bg-white dark:bg-[#0f0f13] border border-zinc-200 dark:border-white/10 rounded px-2.5 py-1.5 text-zinc-900 dark:text-white"
               />
             </div>
           </div>
@@ -378,7 +378,7 @@ export const ProductsPanel: React.FC<ProductsPanelProps> = ({
             <button
               type="button"
               onClick={() => setShowAddForm(false)}
-              className="bg-zinc-800 hover:bg-zinc-700 text-zinc-300 text-xs font-semibold px-4 py-2 rounded cursor-pointer"
+              className="bg-zinc-800 hover:bg-zinc-700 text-zinc-700 dark:text-zinc-300 text-xs font-semibold px-4 py-2 rounded cursor-pointer"
             >
               Cancel
             </button>
@@ -388,20 +388,20 @@ export const ProductsPanel: React.FC<ProductsPanelProps> = ({
 
       {/* SEARCH INPUT */}
       <div className="relative">
-        <Search className="w-4 h-4 text-zinc-400 absolute left-3 top-2.5" />
+        <Search className="w-4 h-4 text-zinc-500 dark:text-zinc-400 absolute left-3 top-2.5" />
         <input
           type="text"
           value={searchQuery}
           onChange={e => setSearchQuery(e.target.value)}
           placeholder="🔍 Search products by name, generic, barcode, manufacturer, batch..."
-          className="w-full bg-[#141419] border border-white/10 rounded-xl pl-9 pr-4 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-indigo-500"
+          className="w-full bg-zinc-50 dark:bg-[#141419] border border-zinc-200 dark:border-white/10 rounded-xl pl-9 pr-4 py-2 text-xs text-zinc-900 dark:text-white placeholder-zinc-500 focus:outline-none focus:border-indigo-500"
         />
       </div>
 
       {/* TABLE */}
-      <div className="bg-[#0f0f13] border border-white/10 rounded-xl overflow-x-auto">
+      <div className="bg-white dark:bg-[#0f0f13] border border-zinc-200 dark:border-white/10 rounded-xl overflow-x-auto">
         <table className="w-full text-left text-xs">
-          <thead className="bg-[#141419] border-b border-white/10 text-zinc-400 uppercase font-semibold text-[11px]">
+          <thead className="bg-zinc-50 dark:bg-[#141419] border-b border-zinc-200 dark:border-white/10 text-zinc-500 dark:text-zinc-400 uppercase font-semibold text-[11px]">
             <tr>
               <th className="p-3">Name</th>
               <th className="p-3">Generic</th>
@@ -416,7 +416,7 @@ export const ProductsPanel: React.FC<ProductsPanelProps> = ({
               <th className="p-3 text-center">Action</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-white/5 text-zinc-300">
+          <tbody className="divide-y divide-white/5 text-zinc-700 dark:text-zinc-300">
             {filteredProducts.length === 0 ? (
               <tr>
                 <td colSpan={11} className="p-6 text-center text-zinc-500 italic">
@@ -431,9 +431,9 @@ export const ProductsPanel: React.FC<ProductsPanelProps> = ({
 
                 return (
                   <tr key={p.id} className="hover:bg-white/[0.02] transition">
-                    <td className="p-3 font-semibold text-white">{p.name}</td>
-                    <td className="p-3 text-zinc-400">{p.generic || '-'}</td>
-                    <td className="p-3 text-zinc-400 font-mono text-[11px]">{p.barcode || '-'}</td>
+                    <td className="p-3 font-semibold text-zinc-900 dark:text-white">{p.name}</td>
+                    <td className="p-3 text-zinc-500 dark:text-zinc-400">{p.generic || '-'}</td>
+                    <td className="p-3 text-zinc-500 dark:text-zinc-400 font-mono text-[11px]">{p.barcode || '-'}</td>
                     <td className="p-3 font-medium text-emerald-400">{formatCurrency(p.price, currency)}</td>
                     <td className="p-3">
                       {isLow ? (
@@ -444,10 +444,10 @@ export const ProductsPanel: React.FC<ProductsPanelProps> = ({
                         <span>{p.qty}</span>
                       )}
                     </td>
-                    <td className="p-3 text-zinc-400">{p.uom}</td>
-                    <td className="p-3 text-zinc-400">{p.manufacturer}</td>
+                    <td className="p-3 text-zinc-500 dark:text-zinc-400">{p.uom}</td>
+                    <td className="p-3 text-zinc-500 dark:text-zinc-400">{p.manufacturer}</td>
                     <td className="p-3 font-mono text-[11px]">{p.expiry}</td>
-                    <td className="p-3 text-zinc-400">{p.batch || '-'}</td>
+                    <td className="p-3 text-zinc-500 dark:text-zinc-400">{p.batch || '-'}</td>
                     <td className="p-3">
                       {isExp ? (
                         <span className="text-rose-400 font-bold">🔴 Expired</span>

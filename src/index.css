@@ -1,1 +1,24 @@
 @import "tailwindcss";
+
+/*
+ * Theme strategy
+ * ----------------
+ * The application uses the .dark class for dark mode so the theme toggle
+ * is independent of the operating system/browser preference.
+ */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Keep native controls consistent with the selected application theme. */
+:root {
+  color-scheme: dark;
+}
+
+.theme-light {
+  color-scheme: light;
+}
+
+.theme-light input,
+.theme-light select,
+.theme-light textarea {
+  color-scheme: light;
+}

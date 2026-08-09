@@ -25,18 +25,18 @@ export const StatsGrid: React.FC<StatsGridProps> = ({ products, sales, settings 
 
   return (
     <section className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3 mb-5">
-      <div className="bg-[#0f0f13] p-3 rounded-xl border border-white/10 border-l-4 border-l-indigo-500 shadow-lg">
-        <div className="flex items-center justify-between text-xs text-zinc-400 font-semibold uppercase tracking-wider">
+      <div className="bg-white dark:bg-[#0f0f13] p-3 rounded-xl border border-zinc-200 dark:border-white/10 border-l-4 border-l-indigo-500 shadow-lg">
+        <div className="flex items-center justify-between text-xs text-zinc-500 dark:text-zinc-400 font-semibold uppercase tracking-wider">
           <span>Sales</span>
           <DollarSign className="w-3.5 h-3.5 text-indigo-400" />
         </div>
-        <div className="text-lg font-bold text-white mt-1 truncate">
+        <div className="text-lg font-bold text-zinc-900 dark:text-white mt-1 truncate">
           {formatCurrency(totalSalesVal, currency)}
         </div>
       </div>
 
-      <div className="bg-[#0f0f13] p-3 rounded-xl border border-white/10 border-l-4 border-l-emerald-500 shadow-lg">
-        <div className="flex items-center justify-between text-xs text-zinc-400 font-semibold uppercase tracking-wider">
+      <div className="bg-white dark:bg-[#0f0f13] p-3 rounded-xl border border-zinc-200 dark:border-white/10 border-l-4 border-l-emerald-500 shadow-lg">
+        <div className="flex items-center justify-between text-xs text-zinc-500 dark:text-zinc-400 font-semibold uppercase tracking-wider">
           <span>Products</span>
           <Package className="w-3.5 h-3.5 text-emerald-400" />
         </div>
@@ -45,18 +45,18 @@ export const StatsGrid: React.FC<StatsGridProps> = ({ products, sales, settings 
         </div>
       </div>
 
-      <div className="bg-[#0f0f13] p-3 rounded-xl border border-white/10 border-l-4 border-l-indigo-500 shadow-lg">
-        <div className="flex items-center justify-between text-xs text-zinc-400 font-semibold uppercase tracking-wider">
+      <div className="bg-white dark:bg-[#0f0f13] p-3 rounded-xl border border-zinc-200 dark:border-white/10 border-l-4 border-l-indigo-500 shadow-lg">
+        <div className="flex items-center justify-between text-xs text-zinc-500 dark:text-zinc-400 font-semibold uppercase tracking-wider">
           <span>Valuation</span>
           <DollarSign className="w-3.5 h-3.5 text-indigo-400" />
         </div>
-        <div className="text-lg font-bold text-white mt-1 truncate">
+        <div className="text-lg font-bold text-zinc-900 dark:text-white mt-1 truncate">
           {formatCurrency(totalInvValue, currency)}
         </div>
       </div>
 
-      <div className="bg-[#0f0f13] p-3 rounded-xl border border-white/10 border-l-4 border-l-rose-500 shadow-lg">
-        <div className="flex items-center justify-between text-xs text-zinc-400 font-semibold uppercase tracking-wider">
+      <div className="bg-white dark:bg-[#0f0f13] p-3 rounded-xl border border-zinc-200 dark:border-white/10 border-l-4 border-l-rose-500 shadow-lg">
+        <div className="flex items-center justify-between text-xs text-zinc-500 dark:text-zinc-400 font-semibold uppercase tracking-wider">
           <span>Low Stock</span>
           <AlertTriangle className="w-3.5 h-3.5 text-rose-400" />
         </div>
@@ -65,8 +65,8 @@ export const StatsGrid: React.FC<StatsGridProps> = ({ products, sales, settings 
         </div>
       </div>
 
-      <div className="bg-[#0f0f13] p-3 rounded-xl border border-white/10 border-l-4 border-l-amber-500 shadow-lg">
-        <div className="flex items-center justify-between text-xs text-zinc-400 font-semibold uppercase tracking-wider">
+      <div className="bg-white dark:bg-[#0f0f13] p-3 rounded-xl border border-zinc-200 dark:border-white/10 border-l-4 border-l-amber-500 shadow-lg">
+        <div className="flex items-center justify-between text-xs text-zinc-500 dark:text-zinc-400 font-semibold uppercase tracking-wider">
           <span>Expired</span>
           <ShieldAlert className="w-3.5 h-3.5 text-amber-400" />
         </div>
@@ -75,8 +75,8 @@ export const StatsGrid: React.FC<StatsGridProps> = ({ products, sales, settings 
         </div>
       </div>
 
-      <div className="bg-[#0f0f13] p-3 rounded-xl border border-white/10 border-l-4 border-l-orange-500 shadow-lg">
-        <div className="flex items-center justify-between text-xs text-zinc-400 font-semibold uppercase tracking-wider">
+      <div className="bg-white dark:bg-[#0f0f13] p-3 rounded-xl border border-zinc-200 dark:border-white/10 border-l-4 border-l-orange-500 shadow-lg">
+        <div className="flex items-center justify-between text-xs text-zinc-500 dark:text-zinc-400 font-semibold uppercase tracking-wider">
           <span>Expiring</span>
           <Clock className="w-3.5 h-3.5 text-orange-400" />
         </div>
@@ -85,18 +85,18 @@ export const StatsGrid: React.FC<StatsGridProps> = ({ products, sales, settings 
         </div>
       </div>
 
-      <div className="bg-[#0f0f13] p-3 rounded-xl border border-white/10 border-l-4 border-l-zinc-500 shadow-lg">
-        <div className="flex items-center justify-between text-xs text-zinc-400 font-semibold uppercase tracking-wider">
+      <div className="bg-white dark:bg-[#0f0f13] p-3 rounded-xl border border-zinc-200 dark:border-white/10 border-l-4 border-l-zinc-500 shadow-lg">
+        <div className="flex items-center justify-between text-xs text-zinc-500 dark:text-zinc-400 font-semibold uppercase tracking-wider">
           <span>Scrapped</span>
-          <Trash2 className="w-3.5 h-3.5 text-zinc-400" />
+          <Trash2 className="w-3.5 h-3.5 text-zinc-500 dark:text-zinc-400" />
         </div>
-        <div className="text-lg font-bold text-zinc-300 mt-1">
+        <div className="text-lg font-bold text-zinc-700 dark:text-zinc-300 mt-1">
           {scrappedCount}
         </div>
       </div>
 
-      <div className="bg-[#0f0f13] p-3 rounded-xl border border-white/10 border-l-4 border-l-teal-500 shadow-lg">
-        <div className="flex items-center justify-between text-xs text-zinc-400 font-semibold uppercase tracking-wider">
+      <div className="bg-white dark:bg-[#0f0f13] p-3 rounded-xl border border-zinc-200 dark:border-white/10 border-l-4 border-l-teal-500 shadow-lg">
+        <div className="flex items-center justify-between text-xs text-zinc-500 dark:text-zinc-400 font-semibold uppercase tracking-wider">
           <span>Orders</span>
           <ShoppingBag className="w-3.5 h-3.5 text-teal-400" />
         </div>

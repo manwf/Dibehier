@@ -128,13 +128,13 @@ export const BackupPanel: React.FC<BackupPanelProps> = ({
     <div className="space-y-6">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         {/* SECTION 1: DISASTER RECOVERY & JSON BACKUP */}
-        <div className="bg-[#0f0f13] p-5 rounded-2xl border border-white/10 shadow-lg space-y-4">
-          <h3 className="text-base font-bold text-white flex items-center gap-2">
+        <div className="bg-white dark:bg-[#0f0f13] p-5 rounded-2xl border border-zinc-200 dark:border-white/10 shadow-lg space-y-4">
+          <h3 className="text-base font-bold text-zinc-900 dark:text-white flex items-center gap-2">
             <Database className="w-5 h-5 text-indigo-400" />
             <span>Disaster Recovery & System Backup</span>
           </h3>
 
-          <p className="text-xs text-zinc-400 leading-relaxed">
+          <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
             Protect your pharmacy data against system failures, hardware crashes, or loss of device. Create full JSON database backups or restore from a previously exported file.
           </p>
 
@@ -146,9 +146,9 @@ export const BackupPanel: React.FC<BackupPanelProps> = ({
               <Download className="w-4 h-4" /> Download Full Database Backup (.json)
             </button>
 
-            <div className="pt-2 border-t border-white/10 space-y-2">
-              <label className="block text-xs font-semibold text-zinc-300">Restore Database from File:</label>
-              <label className="w-full bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-white/10 text-xs font-semibold py-2.5 px-4 rounded-xl flex items-center justify-center gap-2 transition cursor-pointer">
+            <div className="pt-2 border-t border-zinc-200 dark:border-white/10 space-y-2">
+              <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300">Restore Database from File:</label>
+              <label className="w-full bg-zinc-800 hover:bg-zinc-700 text-zinc-800 dark:text-zinc-200 border border-zinc-200 dark:border-white/10 text-xs font-semibold py-2.5 px-4 rounded-xl flex items-center justify-center gap-2 transition cursor-pointer">
                 <Upload className="w-4 h-4 text-indigo-400" /> Select Backup File (.json) to Restore
                 <input type="file" accept=".json" onChange={handleRestoreFileSelect} className="hidden" />
               </label>
@@ -159,12 +159,12 @@ export const BackupPanel: React.FC<BackupPanelProps> = ({
                 <ShieldCheck className="w-4 h-4 text-indigo-400" />
                 <span>Emergency Auto-Snapshot</span>
               </div>
-              <p className="text-zinc-400 text-[11px]">
+              <p className="text-zinc-500 dark:text-zinc-400 text-[11px]">
                 Auto-backups are continuously maintained in browser storage.
               </p>
               <button
                 onClick={handleRestoreAutoSnapshot}
-                className="w-full bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-semibold py-1.5 px-3 rounded-lg flex items-center justify-center gap-1.5 cursor-pointer"
+                className="w-full bg-zinc-800 hover:bg-zinc-700 text-zinc-800 dark:text-zinc-200 text-xs font-semibold py-1.5 px-3 rounded-lg flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 <RotateCcw className="w-3.5 h-3.5" /> Restore Last Local Snapshot
               </button>
@@ -173,8 +173,8 @@ export const BackupPanel: React.FC<BackupPanelProps> = ({
         </div>
 
         {/* SECTION 2: AUTOMATIC DAILY REPORT SCHEDULER */}
-        <div className="bg-[#0f0f13] p-5 rounded-2xl border border-white/10 shadow-lg space-y-4">
-          <h3 className="text-base font-bold text-white flex items-center gap-2">
+        <div className="bg-white dark:bg-[#0f0f13] p-5 rounded-2xl border border-zinc-200 dark:border-white/10 shadow-lg space-y-4">
+          <h3 className="text-base font-bold text-zinc-900 dark:text-white flex items-center gap-2">
             <Clock className="w-5 h-5 text-emerald-400" />
             <span>Automatic Scheduled Daily Report</span>
           </h3>
@@ -190,28 +190,28 @@ export const BackupPanel: React.FC<BackupPanelProps> = ({
                 />
                 Enable Scheduled Daily Sharing
               </label>
-              <span className={`text-[11px] px-2 py-0.5 rounded font-semibold border ${autoEnabled ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' : 'bg-zinc-800 text-zinc-400 border-white/10'}`}>
+              <span className={`text-[11px] px-2 py-0.5 rounded font-semibold border ${autoEnabled ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' : 'bg-zinc-800 text-zinc-500 dark:text-zinc-400 border-zinc-200 dark:border-white/10'}`}>
                 {autoEnabled ? '⏰ Active' : '⏸️ Disabled'}
               </span>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
               <div>
-                <label className="block text-zinc-400 mb-1">Scheduled Time *</label>
+                <label className="block text-zinc-500 dark:text-zinc-400 mb-1">Scheduled Time *</label>
                 <input
                   type="time"
                   value={autoTime}
                   onChange={e => setAutoTime(e.target.value)}
-                  className="w-full bg-[#141419] border border-white/10 text-white rounded p-2 font-bold"
+                  className="w-full bg-zinc-50 dark:bg-[#141419] border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white rounded p-2 font-bold"
                 />
               </div>
 
               <div>
-                <label className="block text-zinc-400 mb-1">Target Platform *</label>
+                <label className="block text-zinc-500 dark:text-zinc-400 mb-1">Target Platform *</label>
                 <select
                   value={autoPlatform}
                   onChange={e => setAutoPlatform(e.target.value as any)}
-                  className="w-full bg-[#141419] border border-white/10 text-white rounded p-2"
+                  className="w-full bg-zinc-50 dark:bg-[#141419] border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white rounded p-2"
                 >
                   <option value="both">📱 WhatsApp & Telegram</option>
                   <option value="whatsapp">💬 WhatsApp Only</option>
@@ -220,36 +220,36 @@ export const BackupPanel: React.FC<BackupPanelProps> = ({
               </div>
 
               <div>
-                <label className="block text-zinc-400 mb-1">WhatsApp Phone Number</label>
+                <label className="block text-zinc-500 dark:text-zinc-400 mb-1">WhatsApp Phone Number</label>
                 <input
                   type="text"
                   value={phoneInput}
                   onChange={e => setPhoneInput(e.target.value)}
                   placeholder="e.g. +251911234567"
-                  className="w-full bg-[#141419] border border-white/10 text-white rounded p-2"
+                  className="w-full bg-zinc-50 dark:bg-[#141419] border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white rounded p-2"
                 />
               </div>
 
               <div>
-                <label className="block text-zinc-400 mb-1">Telegram Chat ID / Username</label>
+                <label className="block text-zinc-500 dark:text-zinc-400 mb-1">Telegram Chat ID / Username</label>
                 <input
                   type="text"
                   value={telegramChatId}
                   onChange={e => setTelegramChatId(e.target.value)}
                   placeholder="e.g. @Manager or Chat ID"
-                  className="w-full bg-[#141419] border border-white/10 text-white rounded p-2"
+                  className="w-full bg-zinc-50 dark:bg-[#141419] border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white rounded p-2"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-[11px] text-zinc-400 mb-1">Telegram Bot Token (Optional API Background Push)</label>
+              <label className="block text-[11px] text-zinc-500 dark:text-zinc-400 mb-1">Telegram Bot Token (Optional API Background Push)</label>
               <input
                 type="password"
                 value={telegramBotToken}
                 onChange={e => setTelegramBotToken(e.target.value)}
                 placeholder="123456789:ABCdefGhIJKlmNoPQRsTUVwxyZ"
-                className="w-full bg-[#141419] border border-white/10 text-white rounded p-2 text-xs"
+                className="w-full bg-zinc-50 dark:bg-[#141419] border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white rounded p-2 text-xs"
               />
             </div>
 
@@ -271,7 +271,7 @@ export const BackupPanel: React.FC<BackupPanelProps> = ({
           </div>
 
           {/* REPORT TEXT PREVIEW */}
-          <div className="bg-[#141419] border border-white/10 p-3 rounded-xl space-y-2">
+          <div className="bg-zinc-50 dark:bg-[#141419] border border-zinc-200 dark:border-white/10 p-3 rounded-xl space-y-2">
             <div className="text-xs font-bold text-indigo-300 uppercase tracking-wider flex justify-between items-center">
               <span>Daily Report Preview</span>
             </div>
@@ -279,7 +279,7 @@ export const BackupPanel: React.FC<BackupPanelProps> = ({
               value={dailyReportText}
               readOnly
               rows={6}
-              className="w-full bg-black/40 text-zinc-300 font-mono text-xs p-2.5 rounded border border-white/5 resize-none focus:outline-none"
+              className="w-full bg-black/40 text-zinc-700 dark:text-zinc-300 font-mono text-xs p-2.5 rounded border border-zinc-200 dark:border-white/5 resize-none focus:outline-none"
             />
           </div>
         </div>
