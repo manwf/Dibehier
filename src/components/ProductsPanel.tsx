@@ -52,18 +52,16 @@ export const ProductsPanel: React.FC<ProductsPanelProps> = ({
     );
   });
 
-  const handleDownloadCSVTemplate = () => {
+  const handleDownloadCSVTemplate = async () => {
     const headers = 'Product Name,Generic Name,Barcode,Price,Quantity,Unit of Measure (UOM),Manufacturer,Supplier,Expiry Date (YYYY-MM-DD),Batch\n';
-    const sample =
-      'Paracetamol 500mg,Paracetamol,123456,25.00,100,Tablet,Pfizer,Pharma Distributors,2027-12-31,BATCH001\n' +
-      'Amoxicillin 250mg,Amoxicillin,789012,45.00,50,Capsule,GSK,MediSource,2026-06-15,BATCH002\n' +
-      'Vitamin C 1000mg,Vitamin C,345678,15.00,200,Tablet,Bayer,Health Distributors,2026-09-01,BATCH003\n';
-
-    downloadFile(headers + sample, 'pharmapro_inventory_template.csv', 'text/csv');
-    onLogAction('CSV Template', 'Downloaded CSV template');
+    const filename = 'dibehier_inventory_template.csv';
+    const saved = await downloadFile(headers, filename, 'text/csv');
+    if (saved) {
+      onLogAction('CSV Template', `Exported import template to ${filename}`);
+    }
   };
 
-  const handleExportCurrentInventory = () => {
+  const handleExportCurrentInventory = async () => {
     if (activeProducts.length === 0) {
       alert('No active inventory items to export.');
       return;
@@ -90,8 +88,10 @@ export const ProductsPanel: React.FC<ProductsPanelProps> = ({
 
     const dateStr = new Date().toISOString().split('T')[0];
     const filename = `pharmapro_inventory_export_${dateStr}.csv`;
-    downloadFile(csv, filename, 'text/csv');
-    onLogAction('Export Inventory', `Exported ${activeProducts.length} items to ${filename}`);
+    const saved = await downloadFile(csv, filename, 'text/csv');
+    if (saved) {
+      onLogAction('Export Inventory', `Exported ${activeProducts.length} items to ${filename}`);
+    }
   };
 
   const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {

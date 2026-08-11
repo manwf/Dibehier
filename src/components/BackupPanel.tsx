@@ -35,7 +35,7 @@ export const BackupPanel: React.FC<BackupPanelProps> = ({
   const [autoPlatform, setAutoPlatform] = useState<'both' | 'whatsapp' | 'telegram'>(settings.autoReportPlatform || 'both');
   const [autoEnabled, setAutoEnabled] = useState(settings.autoReportEnabled || false);
 
-  const handleExportFullBackup = () => {
+  const handleExportFullBackup = async () => {
     try {
       const payload = {
         system: 'PharmaPro Pharmacy Management System',
@@ -50,8 +50,10 @@ export const BackupPanel: React.FC<BackupPanelProps> = ({
       const dateStr = new Date().toISOString().split('T')[0];
       const filename = `pharmapro_full_backup_${dateStr}.json`;
 
-      downloadFile(jsonStr, filename, 'application/json');
-      onLogAction('Export Database Backup', `Exported full database backup (${appData.products.length} products, ${appData.sales.length} sales)`);
+      const saved = await downloadFile(jsonStr, filename, 'application/json');
+      if (saved) {
+        onLogAction('Export Database Backup', `Exported full database backup (${appData.products.length} products, ${appData.sales.length} sales)`);
+      }
     } catch (e: any) {
       alert(`Export failed: ${e.message}`);
     }

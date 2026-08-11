@@ -1,3 +1,5 @@
+import { Capacitor, registerPlugin } from '@capacitor/core';
+
 import { AppData, UserAccount, ActivityLog, Product, SaleRecord, StoreSettings } from '../types';
 
 export const DATA_KEY = 'pharmaProData';
@@ -465,14 +467,23 @@ export function escapeCSVCell(val: any): string {
   return str;
 }
 
-export function downloadFile(content: string, filename: string, mimeType: string): boolean {
+export async function downloadFile(content: string, filename: string, mimeType: string): Promise<boolean> {
   try {
-    // Android WebView Bridge check
-    if (typeof (window as any).Android !== 'undefined' && (window as any).Android !== null && typeof (window as any).Android.exportFile === 'function') {
-      const success = (window as any).Android.exportFile(content, filename, mimeType || 'text/plain');
-      if (success) return true;
+    // Native Android: save directly to the public Downloads folder through
+    // the small FileExporter Capacitor plugin, then show a native confirmation.
+    // This avoids relying on browser/WebView downloads, which do not reliably
+    // create visible files inside an Android WebView.
+    if (Capacitor.isNativePlatform() && Capacitor.getPlatform() === 'android') {
+      const FileExporter = registerPlugin<any>('FileExporter');
+      await FileExporter.exportFile({
+        content,
+        filename,
+        mimeType: mimeType || 'application/octet-stream',
+      });
+      return true;
     }
 
+    // Normal browser/PWA download fallback.
     const blob = new Blob([content], { type: mimeType || 'text/plain;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -484,7 +495,8 @@ export function downloadFile(content: string, filename: string, mimeType: string
     setTimeout(() => { URL.revokeObjectURL(url); }, 1000);
     return true;
   } catch (e) {
-    console.error('Download error:', e);
+    console.error('Download/export error:', e);
+    alert(`Export failed: ${e instanceof Error ? e.message : 'Unable to save the file.'}`);
     return false;
   }
 }

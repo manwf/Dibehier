@@ -136,7 +136,7 @@ export const ReportsPanel: React.FC<ReportsPanelProps> = ({
     .sort((a, b) => b.revenue - a.revenue)
     .slice(0, 10);
 
-  const handleExportFilteredSalesCSV = () => {
+  const handleExportFilteredSalesCSV = async () => {
     if (filteredSales.length === 0) {
       alert('No sales data available in selected period to export.');
       return;
@@ -158,13 +158,16 @@ export const ReportsPanel: React.FC<ReportsPanelProps> = ({
     });
 
     const filename = `pharmapro_sales_analytics_${filter.startDate || 'all'}_to_${filter.endDate || 'time'}.csv`;
-    downloadFile(csv, filename, 'text/csv');
+    const saved = await downloadFile(csv, filename, 'text/csv');
+    if (saved) {
+      // Export is recorded by the activity panel only after the native save succeeds.
+    }
   };
 
   const activeProducts = products.filter(p => !p.scrapped);
   const sortedExpiryProducts = [...activeProducts].sort((a, b) => new Date(a.expiry).getTime() - new Date(b.expiry).getTime());
 
-  const handleExportExpiryCSV = () => {
+  const handleExportExpiryCSV = async () => {
     if (activeProducts.length === 0) {
       alert('No active products to export.');
       return;
@@ -192,7 +195,8 @@ export const ReportsPanel: React.FC<ReportsPanelProps> = ({
     });
 
     const dateStr = new Date().toISOString().split('T')[0];
-    downloadFile(csv, `pharmapro_expiry_report_${dateStr}.csv`, 'text/csv');
+    const filename = `dibehier_expiry_report_${dateStr}.csv`;
+    await downloadFile(csv, filename, 'text/csv');
   };
 
   return (

@@ -38,9 +38,9 @@ export const ReceiptModal: React.FC<ReceiptModalProps> = ({ sale, settings, onCl
     }
   };
 
-  const handleDownload = () => {
+  const handleDownload = async () => {
     const filename = `receipt_${sale.dateStr}_${sale.id}.txt`;
-    downloadFile(receiptText, filename, 'text/plain');
+    await downloadFile(receiptText, filename, 'text/plain');
   };
 
   const handleCopy = () => {

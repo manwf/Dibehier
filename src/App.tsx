@@ -4,6 +4,7 @@
  */
 
 import React, { useState, useEffect } from 'react';
+import { getLicenseStatus } from './lib/licensing';
 import {
   AppData,
   UserAccount,
@@ -45,12 +46,24 @@ import { SettingsPanel } from './components/SettingsPanel';
 import { ReceiptModal } from './components/ReceiptModal';
 import { PasswordModal, AdminResetPasswordModal } from './components/PasswordModal';
 import { AILocationModal } from './components/AILocationModal';
+import { ActivationScreen } from './components/ActivationScreen';
 
 export default function App() {
   const [appData, setAppData] = useState<AppData>(loadAppData);
   const [usersList, setUsersList] = useState<UserAccount[]>(loadUsersList);
   const [activityLogs, setActivityLogs] = useState<ActivityLog[]>(loadActivityLogs);
   const [currentUser, setCurrentUser] = useState<UserAccount | null>(null);
+  // Offline device-bound license gate. Native Android verifies the signed license.
+  const [licenseChecked, setLicenseChecked] = useState(false);
+  const [licenseActive, setLicenseActive] = useState(false);
+
+  useEffect(() => {
+    getLicenseStatus().then(status => {
+      setLicenseActive(status.active);
+      setLicenseChecked(true);
+    });
+  }, []);
+
 
   // Inactivity Auto-Logout State
   const [lastActivityTime, setLastActivityTime] = useState<number>(Date.now());
@@ -677,6 +690,18 @@ export default function App() {
     const subject = `PharmaPro Daily Report - ${new Date().toLocaleDateString()}`;
     window.location.href = `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(reportText)}`;
   };
+
+  if (!licenseChecked) {
+    return (
+      <div className="min-h-screen bg-zinc-100 dark:bg-[#0a0a0b] flex items-center justify-center text-zinc-500 dark:text-zinc-400 text-sm">
+        Checking application activation...
+      </div>
+    );
+  }
+
+  if (!licenseActive) {
+    return <ActivationScreen onActivated={() => setLicenseActive(true)} />;
+  }
 
   if (!currentUser) {
     return (
